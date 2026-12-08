@@ -1,95 +1,69 @@
-import express from 'express';
-import cors from 'cors';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f172a">
+  <title>LNH-0001 · Operator</title>
+  <style>
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+    html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;color:#fff}
+    .wrap{height:100dvh;display:flex;flex-direction:column;padding:20px}
+    .head{text-align:center;padding:12px 0 18px;color:#64748b;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+    .head strong{display:block;color:#fff;font-size:16px;letter-spacing:.06em;margin-bottom:4px}
+    .big-btn{flex:1;border:none;border-radius:24px;cursor:pointer;background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;font-family:inherit;font-weight:800;font-size:26px;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-shadow:0 20px 40px -12px rgba(13,148,136,.5);transition:transform .08s}
+    .big-btn:active{transform:scale(.97)}
+    .big-btn[disabled]{opacity:.55;pointer-events:none}
+    .big-btn svg{width:60px;height:60px;opacity:.9}
+    .big-btn .sub{font-size:13px;font-weight:500;opacity:.75}
+    .status{text-align:center;padding:18px 0 4px;color:#64748b;font-size:13px;font-variant-numeric:tabular-nums;min-height:20px}
+    .status.ok{color:#34d399}.status.err{color:#f87171}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head"><strong>LNH-0001</strong>Field Operator</div>
+    <button class="big-btn" id="sendBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+      </svg>
+      SEND SCAN
+      <span class="sub">Culex quinquefasciatus</span>
+    </button>
+    <div class="status" id="status">ready</div>
+  </div>
+  <script>
+    /* EDIT THESE TWO LINES */
+    const ENDPOINT = 'https://YOUR-SERVICE.onrender.com/api/push';
+    const TOKEN    = 'PASTE_YOUR_REMOTE_TOKEN_HERE';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const app = express();
-const PORT = process.env.PORT || 3000;
+    const btn = document.getElementById('sendBtn');
+    const st  = document.getElementById('status');
+    let   n   = 0;
 
-// The token that the remote control uses to authenticate
-const REMOTE_TOKEN = process.env.REMOTE_TOKEN || 'dev-only-token-set-me';
-
-app.use(cors());
-app.use(express.json({ limit: '256kb' }));
-
-/* -------- station config & state -------- */
-const STATION = 'LNH-0001';
-const SPECIES = 'Culex quinquefasciatus';
-const SAMPLE_CHOICES = [5, 6, 9, 10];
-const KEEP_LAST = 30;
-
-let records = [];
-
-function makeRecord(at = new Date()) {
-  return {
-    timestamp: at.toISOString(),
-    station: STATION,
-    species: SPECIES,
-    samples: SAMPLE_CHOICES[Math.floor(Math.random() * SAMPLE_CHOICES.length)],
-    detected: 1,
-  };
-}
-
-function append(record) {
-  records.push(record);
-  if (records.length > KEEP_LAST) records = records.slice(-KEEP_LAST);
-  return records.length;
-}
-
-// Seed initial data so the dashboard isn't empty on first load
-for (let i = 8; i >= 1; i--) {
-  append(makeRecord(new Date(Date.now() - i * 15 * 60000)));
-}
-
-// Auto-scan every 90–180 seconds
-(function autoScan() {
-  const delay = 90000 + Math.random() * 90000;
-  setTimeout(() => { append(makeRecord()); autoScan(); }, delay);
-})();
-
-/* -------- API Routes -------- */
-app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, uptime: Math.round(process.uptime()), count: records.length });
-});
-
-app.get('/api/records', (_req, res) => {
-  res.set('Cache-Control', 'no-store');
-  res.json({ records });
-});
-
-app.post('/api/push', (req, res) => {
-  const token = req.get('X-Remote-Token') || req.body?.token;
-  if (token !== REMOTE_TOKEN) {
-    console.log('❌ Unauthorized push attempt');
-    return res.status(401).json({ ok: false, error: 'unauthorized' });
-  }
-  
-  const record = req.body?.record || makeRecord();
-  const count = append(record);
-  console.log(`✅ Push received: ${record.samples} samples. Total: ${count}`);
-  res.json({ ok: true, count, record });
-});
-
-/* -------- Static Files & Frontend -------- */
-// Serve the public folder
-app.use(express.static(path.join(__dirname, 'public')));
-
-// Serve the remote control at /operator (if you decide to use it from here)
-app.get('/operator', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'remote.html'));
-});
-
-// Fail-safe: Send index.html for any unmatched routes
-app.use((req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
-
-/* -------- Start Server -------- */
-app.listen(PORT, () => {
-  console.log(`=========================================`);
-  console.log(`🚀 BANTAY-MOS live on port ${PORT}`);
-  console.log(`🌐 Dashboard: http://localhost:${PORT}/`);
-  console.log(`📡 API:       http://localhost:${PORT}/api/health`);
-  console.log(`=========================================`);
-});
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      st.className = 'status'; st.textContent = 'sending…';
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Remote-Token': TOKEN },
+          body: '{}',
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        n++;
+        st.className = 'status ok';
+        st.textContent = `sent · ${data.record.samples} samples · #${n}`;
+      } catch (err) {
+        st.className = 'status err';
+        st.textContent = `failed: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
