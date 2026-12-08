@@ -13,12 +13,10 @@ app.use(express.json({ limit: '256kb' }));
 
 /* -------- station config & state -------- */
 const STATION = 'LNH-0001';
-// Added more species here
 const SPECIES_LIST = [
   'Culex quinquefasciatus', 
   'Aedes aegypti', 
-  'Aedes albopictus',
-  'Anopheles minimus'
+  'Aedes albopictus'
 ];
 const SAMPLE_CHOICES = [5, 6, 9, 10, 12, 15];
 const KEEP_LAST = 30;
@@ -27,9 +25,9 @@ let records = [];
 
 function makeRecord(at = new Date()) {
   return {
+    id: Date.now().toString(36) + Math.random().toString(36).substr(2, 5),
     timestamp: at.toISOString(),
     station: STATION,
-    // Randomly pick a species
     species: SPECIES_LIST[Math.floor(Math.random() * SPECIES_LIST.length)],
     samples: SAMPLE_CHOICES[Math.floor(Math.random() * SAMPLE_CHOICES.length)],
     detected: 1,
@@ -42,7 +40,7 @@ function append(record) {
   return records.length;
 }
 
-// Seed initial data with random species
+// Seed initial data
 for (let i = 8; i >= 1; i--) {
   append(makeRecord(new Date(Date.now() - i * 15 * 60000)));
 }
@@ -69,14 +67,19 @@ app.post('/api/push', (req, res) => {
     return res.status(401).json({ ok: false, error: 'unauthorized' });
   }
   
-  // Create a base record, then override with whatever the remote sent
   const record = makeRecord();
   if (req.body?.species) record.species = req.body.species;
   if (req.body?.samples) record.samples = req.body.samples;
   
   const count = append(record);
-  console.log(`✅ Push: ${record.species} (${record.samples} samples). Total: ${count}`);
   res.json({ ok: true, count, record });
+});
+
+// NEW: Delete a specific record
+app.delete('/api/records/:id', (req, res) => {
+  const initialLen = records.length;
+  records = records.filter(r => r.id !== req.params.id);
+  res.json({ ok: true, deleted: initialLen - records.length });
 });
 
 /* -------- Static Files & Frontend -------- */
