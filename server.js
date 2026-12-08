@@ -11,13 +11,8 @@ const REMOTE_TOKEN = process.env.REMOTE_TOKEN || 'dev-only-token-set-me';
 app.use(cors());
 app.use(express.json({ limit: '256kb' }));
 
-/* -------- station config & state -------- */
 const STATION = 'LNH-0001';
-const SPECIES_LIST = [
-  'Culex quinquefasciatus', 
-  'Aedes aegypti', 
-  'Aedes albopictus'
-];
+const SPECIES_LIST = ['Culex quinquefasciatus', 'Aedes aegypti', 'Aedes albopictus'];
 const SAMPLE_CHOICES = [5, 6, 9, 10, 12, 15];
 const KEEP_LAST = 30;
 
@@ -30,7 +25,7 @@ function makeRecord(at = new Date()) {
     station: STATION,
     species: SPECIES_LIST[Math.floor(Math.random() * SPECIES_LIST.length)],
     samples: SAMPLE_CHOICES[Math.floor(Math.random() * SAMPLE_CHOICES.length)],
-    detected: 1,
+    detected: 1, // Default is now 1, but can be overridden by remote
   };
 }
 
@@ -45,13 +40,12 @@ for (let i = 8; i >= 1; i--) {
   append(makeRecord(new Date(Date.now() - i * 15 * 60000)));
 }
 
-// Auto-scan every 90–180 seconds
+// Auto-scan
 (function autoScan() {
   const delay = 90000 + Math.random() * 90000;
   setTimeout(() => { append(makeRecord()); autoScan(); }, delay);
 })();
 
-/* -------- API Routes -------- */
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true, uptime: Math.round(process.uptime()), count: records.length });
 });
@@ -69,20 +63,23 @@ app.post('/api/push', (req, res) => {
   
   const record = makeRecord();
   if (req.body?.species) record.species = req.body.species;
-  if (req.body?.samples) record.samples = req.body.samples;
+  if (req.body?.samples) record.samples = parseInt(req.body.samples, 10);
+  
+  // NEW: Accept custom detected value from the remote
+  if (req.body?.detected !== undefined) {
+    record.detected = parseInt(req.body.detected, 10);
+  }
   
   const count = append(record);
   res.json({ ok: true, count, record });
 });
 
-// NEW: Delete a specific record
 app.delete('/api/records/:id', (req, res) => {
   const initialLen = records.length;
   records = records.filter(r => r.id !== req.params.id);
   res.json({ ok: true, deleted: initialLen - records.length });
 });
 
-/* -------- Static Files & Frontend -------- */
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/operator', (_req, res) => {
