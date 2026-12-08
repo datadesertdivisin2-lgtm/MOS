@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f172a">
+  <title>LNH-0001 · Operator</title>
+  <style>
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+    html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f172a;color:#fff}
+    .wrap{height:100dvh;display:flex;flex-direction:column;padding:20px}
+    .head{text-align:center;padding:12px 0 18px;color:#64748b;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+    .head strong{display:block;color:#fff;font-size:16px;letter-spacing:.06em;margin-bottom:4px}
+    .big-btn{flex:1;border:none;border-radius:24px;cursor:pointer;background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;font-family:inherit;font-weight:800;font-size:26px;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-shadow:0 20px 40px -12px rgba(13,148,136,.5);transition:transform .08s}
+    .big-btn:active{transform:scale(.97)}
+    .big-btn[disabled]{opacity:.55;pointer-events:none}
+    .big-btn svg{width:60px;height:60px;opacity:.9}
+    .big-btn .sub{font-size:13px;font-weight:500;opacity:.75}
+    .status{text-align:center;padding:18px 0 4px;color:#64748b;font-size:13px;font-variant-numeric:tabular-nums;min-height:20px}
+    .status.ok{color:#34d399}.status.err{color:#f87171}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head"><strong>LNH-0001</strong>Field Operator</div>
+    <button class="big-btn" id="sendBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+      </svg>
+      SEND SCAN
+      <span class="sub">Culex quinquefasciatus</span>
+    </button>
+    <div class="status" id="status">ready</div>
+  </div>
+  <script>
+    /* EDIT THESE TWO LINES */
+    const ENDPOINT = 'https://YOUR-SERVICE.onrender.com/api/push';
+    const TOKEN    = 'PASTE_YOUR_REMOTE_TOKEN_HERE';
+
+    const btn = document.getElementById('sendBtn');
+    const st  = document.getElementById('status');
+    let   n   = 0;
+
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      st.className = 'status'; st.textContent = 'sending…';
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Remote-Token': TOKEN },
+          body: '{}',
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        n++;
+        st.className = 'status ok';
+        st.textContent = `sent · ${data.record.samples} samples · #${n}`;
+      } catch (err) {
+        st.className = 'status err';
+        st.textContent = `failed: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
