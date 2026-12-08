@@ -6,8 +6,6 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 3000;
-
-// The token that the remote control uses to authenticate
 const REMOTE_TOKEN = process.env.REMOTE_TOKEN || 'dev-only-token-set-me';
 
 app.use(cors());
@@ -15,8 +13,14 @@ app.use(express.json({ limit: '256kb' }));
 
 /* -------- station config & state -------- */
 const STATION = 'LNH-0001';
-const SPECIES = 'Culex quinquefasciatus';
-const SAMPLE_CHOICES = [5, 6, 9, 10];
+// Added more species here
+const SPECIES_LIST = [
+  'Culex quinquefasciatus', 
+  'Aedes aegypti', 
+  'Aedes albopictus',
+  'Anopheles minimus'
+];
+const SAMPLE_CHOICES = [5, 6, 9, 10, 12, 15];
 const KEEP_LAST = 30;
 
 let records = [];
@@ -25,7 +29,8 @@ function makeRecord(at = new Date()) {
   return {
     timestamp: at.toISOString(),
     station: STATION,
-    species: SPECIES,
+    // Randomly pick a species
+    species: SPECIES_LIST[Math.floor(Math.random() * SPECIES_LIST.length)],
     samples: SAMPLE_CHOICES[Math.floor(Math.random() * SAMPLE_CHOICES.length)],
     detected: 1,
   };
@@ -37,7 +42,7 @@ function append(record) {
   return records.length;
 }
 
-// Seed initial data so the dashboard isn't empty on first load
+// Seed initial data with random species
 for (let i = 8; i >= 1; i--) {
   append(makeRecord(new Date(Date.now() - i * 15 * 60000)));
 }
@@ -61,35 +66,30 @@ app.get('/api/records', (_req, res) => {
 app.post('/api/push', (req, res) => {
   const token = req.get('X-Remote-Token') || req.body?.token;
   if (token !== REMOTE_TOKEN) {
-    console.log('❌ Unauthorized push attempt');
     return res.status(401).json({ ok: false, error: 'unauthorized' });
   }
   
-  const record = req.body?.record || makeRecord();
+  // Create a base record, then override with whatever the remote sent
+  const record = makeRecord();
+  if (req.body?.species) record.species = req.body.species;
+  if (req.body?.samples) record.samples = req.body.samples;
+  
   const count = append(record);
-  console.log(`✅ Push received: ${record.samples} samples. Total: ${count}`);
+  console.log(`✅ Push: ${record.species} (${record.samples} samples). Total: ${count}`);
   res.json({ ok: true, count, record });
 });
 
 /* -------- Static Files & Frontend -------- */
-// Serve the public folder
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Serve the remote control at /operator (if you decide to use it from here)
 app.get('/operator', (_req, res) => {
   res.sendFile(path.join(__dirname, 'remote.html'));
 });
 
-// Fail-safe: Send index.html for any unmatched routes
 app.use((req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-/* -------- Start Server -------- */
 app.listen(PORT, () => {
-  console.log(`=========================================`);
   console.log(`🚀 BANTAY-MOS live on port ${PORT}`);
-  console.log(`🌐 Dashboard: http://localhost:${PORT}/`);
-  console.log(`📡 API:       http://localhost:${PORT}/api/health`);
-  console.log(`=========================================`);
 });
