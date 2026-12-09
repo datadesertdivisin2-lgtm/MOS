@@ -33,9 +33,7 @@ a{color:inherit;text-decoration:none}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:#2d3c58;border-radius:99px}
 ::-webkit-scrollbar-thumb:hover{background:#3d4f6e}
-
 .shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
-
 .sidebar{position:sticky;top:0;height:100vh;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:40}
 .brand{padding:20px 16px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
 .brand-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent2),#0891b2);display:grid;place-items:center;flex:none}
@@ -52,7 +50,6 @@ a{color:inherit;text-decoration:none}
 .nav-link.active svg{opacity:1;color:var(--accent)}
 .nav-link.active::after{content:'';position:absolute;left:-10px;top:6px;bottom:6px;width:3px;background:var(--accent);border-radius:0 3px 3px 0}
 .sidebar-foot{padding:14px 16px;border-top:1px solid var(--border);font-size:10px;color:var(--text3);line-height:1.5}
-
 .main{display:flex;flex-direction:column;min-width:0}
 .topbar{position:sticky;top:0;z-index:30;height:52px;display:flex;align-items:center;gap:10px;padding:0 24px;background:rgba(11,15,26,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .topbar-title{font-size:13px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:7px;white-space:nowrap}
@@ -63,7 +60,6 @@ a{color:inherit;text-decoration:none}
 .dot-live{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .clock{font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--text3);padding:0 12px;border-left:1px solid var(--border);border-right:1px solid var(--border);height:22px;display:flex;align-items:center;font-variant-numeric:tabular-nums}
-
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 14px;border-radius:7px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);font-size:12px;font-weight:600;white-space:nowrap;transition:all .14s}
 .btn:hover{background:var(--surface2);border-color:#3d4f6e;color:var(--text)}
 .btn svg{width:14px;height:14px;flex:none}
@@ -71,17 +67,19 @@ a{color:inherit;text-decoration:none}
 .btn-accent:hover{background:#0891b2;border-color:#0891b2}
 .btn-danger{background:var(--red-bg);border-color:rgba(248,113,113,.3);color:var(--red)}
 .btn-danger:hover{background:rgba(248,113,113,.18)}
+.btn-warning{background:var(--amber-bg);border-color:rgba(251,191,36,.3);color:var(--amber)}
+.btn-warning:hover{background:rgba(251,191,36,.18)}
+.btn-success{background:var(--green-bg);border-color:rgba(52,211,153,.3);color:var(--green)}
+.btn-success:hover{background:rgba(52,211,153,.18)}
 .btn-icon{background:transparent;border:1px solid transparent;color:var(--text3);padding:4px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;transition:all .14s}
 .btn-icon:hover{background:var(--red-bg);color:var(--red)}
 .btn-icon svg{width:15px;height:15px}
-
 .page{padding:24px 24px 48px;max-width:1440px;width:100%;margin:0 auto}
 .page-head{margin-bottom:22px}
 .page-title{font-size:20px;font-weight:800;letter-spacing:-.02em;color:#fff}
 .page-meta{font-size:12px;color:var(--text3);margin-top:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .page-meta strong{color:var(--text2);font-weight:600}
 .sep{color:var(--border2)}
-
 .kpi-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
 .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;min-width:0}
 .kpi-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:5px}
@@ -90,7 +88,6 @@ a{color:inherit;text-decoration:none}
 .kpi-val small{font-size:13px;font-weight:600;color:var(--text3);margin-left:2px}
 .kpi-sub{font-size:11px;color:var(--text3);margin-top:4px}
 .chart-wrap{position:relative;width:100%;height:110px;margin-top:8px}
-
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:18px;min-width:0;overflow:hidden}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}
 .card-title{font-size:13px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:7px}
@@ -99,7 +96,6 @@ a{color:inherit;text-decoration:none}
 .card-body{padding:18px}
 .row-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
 .row-2>.card{margin-bottom:0}
-
 .map-shell{width:100%;height:480px;border-radius:0 0 var(--radius) var(--radius);overflow:hidden;background:var(--bg2)}
 #map{width:100%;height:100%;z-index:1}
 .leaflet-container{font-family:var(--font);background:var(--bg2)!important}
@@ -110,7 +106,6 @@ a{color:inherit;text-decoration:none}
 .brgy-label{background:transparent!important;border:none!important;box-shadow:none!important;font-size:10px!important;font-weight:700!important;color:var(--accent)!important;text-shadow:0 0 6px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.8)!important;white-space:nowrap!important}
 .leaflet-control-zoom a{background:var(--surface2)!important;color:var(--text2)!important;border-color:var(--border)!important}
 .leaflet-control-zoom a:hover{background:var(--surface3)!important;color:#fff!important}
-
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 thead th{text-align:left;padding:9px 18px;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);background:var(--surface2);border-bottom:1px solid var(--border);white-space:nowrap}
@@ -122,11 +117,13 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .sp-dot{width:8px;height:8px;border-radius:3px;flex:none;background:var(--accent)}
 .sp-name{font-weight:600;color:var(--text);font-size:12.5px}
 .tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:5px;font-size:10px;font-weight:700;background:var(--green-bg);color:var(--green);border:1px solid rgba(52,211,153,.2);white-space:nowrap}
+.tag-pending{background:var(--red-bg);color:var(--red);border-color:rgba(248,113,113,.2)}
+.tag-acknowledged{background:var(--amber-bg);color:var(--amber);border-color:rgba(251,191,36,.2)}
+.tag-resolved{background:var(--green-bg);color:var(--green);border-color:rgba(52,211,153,.2)}
 .log-time{font-family:var(--mono);font-size:11px;color:var(--text3)}
 .empty-row td{text-align:center;padding:30px 18px!important;color:var(--text3);font-size:12px}
 .empty-row:hover{background:var(--surface)!important}
 input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--accent)}
-
 .modal-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .2s}
 .modal-overlay.show{opacity:1;pointer-events:auto}
 .modal-box{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:28px 32px;max-width:400px;width:90%;text-align:center;transform:scale(.92);transition:transform .2s;box-shadow:0 24px 80px rgba(0,0,0,.5)}
@@ -141,21 +138,16 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
 .modal-icon svg{width:24px;height:24px}
 .modal-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px}
 .modal-msg{font-size:12.5px;color:var(--text2);line-height:1.5;margin-bottom:18px}
-.modal-actions{display:flex;gap:8px;justify-content:center}
+.modal-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .modal-actions .btn{min-width:90px}
-
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(10px);z-index:9998;display:flex;align-items:center;gap:8px;padding:10px 18px;background:var(--surface2);border:1px solid var(--border2);color:var(--text);border-radius:9px;font-size:12px;font-weight:500;box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:all .2s;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast svg{width:14px;height:14px;color:var(--green);flex:none}
-
 .foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--border);font-size:10.5px;color:var(--text3)}
-
-/* ═══════════ SETTINGS PAGE ═══════════ */
-.settings-section{display:none}
-.settings-section.visible{display:block}
+.settings-section,.alerts-section{display:none}
+.settings-section.visible,.alerts-section.visible{display:block}
 .dashboard-sections{display:block}
 .dashboard-sections.hidden{display:none}
-
 .settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;margin-bottom:18px}
 .setting-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;transition:border-color .2s}
 .setting-card:hover{border-color:var(--border2)}
@@ -168,16 +160,12 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
 .setting-icon.general{background:rgba(251,191,36,.1);color:var(--amber)}
 .setting-card-title{font-size:14px;font-weight:700;color:#fff}
 .setting-card-desc{font-size:11.5px;color:var(--text3);margin-top:2px}
-
-/* Toggle Switch */
 .toggle{position:relative;width:44px;height:24px;flex:none}
 .toggle input{opacity:0;width:0;height:0;position:absolute}
 .toggle-track{position:absolute;inset:0;background:var(--surface3);border:1px solid var(--border2);border-radius:99px;cursor:pointer;transition:all .25s}
 .toggle-track::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;background:var(--text3);border-radius:50%;transition:all .25s}
 .toggle input:checked+.toggle-track{background:var(--accent2);border-color:var(--accent2)}
 .toggle input:checked+.toggle-track::after{transform:translateX(20px);background:#fff}
-.toggle input:focus-visible+.toggle-track{box-shadow:0 0 0 2px var(--accent-glow)}
-
 .setting-details{margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
 .setting-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;font-size:12px}
 .setting-row-label{color:var(--text3)}
@@ -188,13 +176,10 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
 .setting-status .dot{width:6px;height:6px;border-radius:50%}
 .setting-status.online .dot{background:var(--green);animation:pulse 2s infinite}
 .setting-status.offline .dot{background:var(--text3)}
-
-/* ═══════════ NETWORK SWITCH LOADING OVERLAY ═══════════ */
 .net-loading-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(11,15,26,.92);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
 .net-loading-overlay.show{opacity:1;pointer-events:auto}
 .net-loading-box{text-align:center;transform:scale(.9);transition:transform .3s}
 .net-loading-overlay.show .net-loading-box{transform:scale(1)}
-
 .net-spinner{width:56px;height:56px;margin:0 auto 20px;position:relative}
 .net-spinner-ring{position:absolute;inset:0;border-radius:50%;border:3px solid transparent}
 .net-spinner-ring:nth-child(1){border-top-color:var(--accent);animation:spinA 1s linear infinite}
@@ -202,12 +187,59 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
 .net-spinner-ring:nth-child(3){inset:12px;border-bottom-color:var(--amber);animation:spinA .8s linear infinite reverse}
 @keyframes spinA{to{transform:rotate(360deg)}}
 @keyframes spinB{to{transform:rotate(-360deg)}}
-
 .net-loading-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:6px}
 .net-loading-sub{font-size:12px;color:var(--text3);margin-bottom:16px}
 .net-progress-bar{width:200px;height:3px;background:var(--surface3);border-radius:99px;margin:0 auto;overflow:hidden}
 .net-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:99px;transition:width .1s linear}
 .net-loading-steps{margin-top:14px;font-size:11px;color:var(--text3);font-family:var(--mono);min-height:16px}
+
+/* ═══════════ NOTIFICATION BADGE ═══════════ */
+.nav-badge{position:absolute;top:4px;right:6px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-size:9px;font-weight:800;display:none;align-items:center;justify-content:center;line-height:1;animation:badgePop .3s ease}
+.nav-badge.show{display:inline-flex}
+@keyframes badgePop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+/* ═══════════ FOGGING ALERT POPUP ═══════════ */
+.fog-alert-overlay{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;background:rgba(11,15,26,.85);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.fog-alert-overlay.show{opacity:1;pointer-events:auto}
+.fog-alert-box{background:var(--surface);border:2px solid var(--red);border-radius:16px;padding:32px;max-width:480px;width:92%;text-align:center;transform:scale(.9);transition:transform .3s;box-shadow:0 0 60px rgba(248,113,113,.15),0 24px 80px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.fog-alert-overlay.show .fog-alert-box{transform:scale(1)}
+.fog-alert-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--amber),var(--red));animation:alertSweep 2s linear infinite}
+@keyframes alertSweep{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.fog-alert-icon{width:64px;height:64px;border-radius:50%;background:var(--red-bg);margin:0 auto 16px;display:grid;place-items:center;animation:alertPulse 1.5s ease infinite}
+@keyframes alertPulse{0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,.3)}50%{box-shadow:0 0 0 12px rgba(248,113,113,0)}}
+.fog-alert-icon svg{width:32px;height:32px;color:var(--red)}
+.fog-alert-title{font-size:18px;font-weight:800;color:var(--red);margin-bottom:4px;letter-spacing:-.01em}
+.fog-alert-subtitle{font-size:12px;color:var(--text3);margin-bottom:16px}
+.fog-alert-details{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:16px;text-align:left}
+.fog-alert-row{display:flex;justify-content:space-between;padding:4px 0;font-size:12px}
+.fog-alert-row-label{color:var(--text3)}
+.fog-alert-row-value{color:var(--text);font-weight:600;font-family:var(--mono);font-size:11.5px}
+.fog-alert-row-value.danger{color:var(--red)}
+.fog-alert-countdown{font-size:11px;color:var(--text3);margin-bottom:14px;font-family:var(--mono)}
+.fog-alert-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.fog-alert-actions .btn{min-width:100px;height:36px}
+
+/* ═══════════ ALERTS PAGE ═══════════ */
+.alert-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.alert-stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;text-align:center}
+.alert-stat-val{font-size:24px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.alert-stat-val.red{color:var(--red)}
+.alert-stat-val.amber{color:var(--amber)}
+.alert-stat-val.green{color:var(--green)}
+.alert-stat-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-top:4px}
+.alert-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;transition:border-color .2s}
+.alert-card:hover{border-color:var(--border2)}
+.alert-card.pending{border-left:3px solid var(--red)}
+.alert-card.acknowledged{border-left:3px solid var(--amber)}
+.alert-card.resolved{border-left:3px solid var(--green)}
+.alert-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.alert-card-species{font-size:13px;font-weight:700;color:#fff}
+.alert-card-time{font-size:11px;color:var(--text3);font-family:var(--mono)}
+.alert-card-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px}
+.alert-card-field{font-size:11.5px}
+.alert-card-field-label{color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.alert-card-field-value{color:var(--text2);font-weight:600;margin-top:2px;font-family:var(--mono);font-size:11.5px}
+.alert-card-actions{display:flex;gap:6px;flex-wrap:wrap}
 
 @media(max-width:1024px){
   .shell{grid-template-columns:1fr}
@@ -224,6 +256,7 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
   .kpi-row{grid-template-columns:repeat(2,1fr)}
   .kpi[style*="grid-column"]{grid-column:span 2!important}
   .settings-grid{grid-template-columns:1fr}
+  .alert-stats{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:768px){
   .page{padding:14px}
@@ -244,6 +277,10 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
   .foot{flex-direction:column;align-items:flex-start;gap:6px}
   .settings-grid{grid-template-columns:1fr}
   .setting-card{padding:16px 18px}
+  .alert-stats{grid-template-columns:1fr}
+  .fog-alert-box{padding:24px 20px}
+  .fog-alert-actions{flex-direction:column}
+  .fog-alert-actions .btn{width:100%}
 }
 </style>
 </head>
@@ -260,12 +297,13 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
     <a href="#riskmap" class="nav-link" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Weather &amp; Risk Map</a>
     <a href="#surveillance" class="nav-link" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Surveillance Results</a>
     <a href="#auditlog" class="nav-link" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Audit Log</a>
+    <div class="nav-group">Response</div>
+    <a href="#fogging" class="nav-link" data-nav="alerts" id="navAlerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4m0 4h.01"/></svg>Fogging Alerts<span class="nav-badge" id="alertBadge">0</span></a>
     <div class="nav-group">System</div>
     <a href="#settings" class="nav-link" data-nav="settings" id="navSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</a>
   </nav>
   <div class="sidebar-foot">Mosquito Acoustic<br/>Surveillance Program<br/>Luna, Isabela</div>
 </aside>
-
 <div class="main">
 <header class="topbar">
   <div class="topbar-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Luna, Isabela — Public Health Operations</div>
@@ -276,16 +314,14 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
     <button class="btn btn-accent" id="btnExportAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>Export Report</span></button>
   </div>
 </header>
-
 <main class="page">
 
-  <!-- ═══════════ DASHBOARD SECTIONS ═══════════ -->
+  <!-- ═══════════ DASHBOARD ═══════════ -->
   <div class="dashboard-sections" id="dashboardSections">
     <div class="page-head">
       <h1 class="page-title">Situation Overview</h1>
       <p class="page-meta"><span>Local Government Unit of Luna</span><span class="sep">·</span><span>Live Environmental &amp; Surveillance Monitoring</span><span class="sep">·</span><span>Last updated <strong id="lastUpdated">—</strong></span></p>
     </div>
-
     <section class="kpi-row" id="overview">
       <article class="kpi" style="grid-column:span 2">
         <div class="kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M2 12h20"/></svg>Live Mosquito Index Trend</div>
@@ -299,7 +335,6 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
         <div class="kpi-sub" id="weatherHumidity">Humidity: --%</div>
       </article>
     </section>
-
     <section class="card" id="riskmap">
       <div class="card-head">
         <div><h2 class="card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Municipal Weather &amp; Risk Map</h2><p class="card-sub">All 19 barangays of Luna, Isabela · GPS-enabled · OpenStreetMap</p></div>
@@ -310,7 +345,6 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
       </div>
       <div class="map-shell"><div id="map"></div></div>
     </section>
-
     <section class="row-2" id="surveillance">
       <article class="card">
         <div class="card-head"><div><h2 class="card-title">Detection Results by Species</h2><p class="card-sub">Populated from synchronized surveillance telemetry</p></div></div>
@@ -321,7 +355,6 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
         <div class="tbl-wrap"><table><thead><tr><th>Species</th><th class="num">Support</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th></tr></thead><tbody id="speciesTbody"><tr class="empty-row"><td colspan="5">Awaiting incoming surveillance data…</td></tr></tbody></table></div>
       </article>
     </section>
-
     <section class="card" id="auditlog">
       <div class="card-head">
         <div><h2 class="card-title">Recent Scans (Audit Log)</h2><p class="card-sub">Individual records transmitted by LNH-0001</p></div>
@@ -342,15 +375,35 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
     </section>
   </div>
 
-  <!-- ═══════════ SETTINGS SECTION ═══════════ -->
+  <!-- ═══════════ FOGGING ALERTS PAGE ═══════════ -->
+  <div class="alerts-section" id="alertsSection">
+    <div class="page-head" id="fogging">
+      <h1 class="page-title">Fogging Alerts</h1>
+      <p class="page-meta"><span>LGU Response Log</span><span class="sep">·</span><span>Threshold: &gt;100 samples &amp; ≥50 detected</span><span class="sep">·</span><span>Locations, species &amp; confidence stored</span></p>
+    </div>
+    <div class="alert-stats">
+      <div class="alert-stat"><div class="alert-stat-val red" id="statPending">0</div><div class="alert-stat-label">Pending</div></div>
+      <div class="alert-stat"><div class="alert-stat-val amber" id="statAcknowledged">0</div><div class="alert-stat-label">Acknowledged</div></div>
+      <div class="alert-stat"><div class="alert-stat-val green" id="statResolved">0</div><div class="alert-stat-label">Resolved</div></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><h2 class="card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4m0 4h.01"/></svg>Alert History</h2><p class="card-sub">All fogging recommendations with GPS coordinates and detection confidence</p></div>
+        <button class="btn btn-success" id="btnClearResolved">Clear Resolved</button>
+      </div>
+      <div class="card-body" id="alertsList">
+        <div style="text-align:center;padding:30px;color:var(--text3);font-size:12px">No fogging alerts recorded yet.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SETTINGS ═══════════ -->
   <div class="settings-section" id="settingsSection">
     <div class="page-head" id="settings">
       <h1 class="page-title">Settings</h1>
       <p class="page-meta"><span>Network Configuration &amp; System Preferences</span><span class="sep">·</span><span>Manage connectivity modes for BANTAY-MOS</span></p>
     </div>
-
     <div class="settings-grid">
-      <!-- Tailscale Card -->
       <div class="setting-card">
         <div class="setting-card-head">
           <div class="setting-card-info">
@@ -366,8 +419,6 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
           <div class="setting-row"><span class="setting-row-label">Peers</span><span class="setting-row-value" id="tsPeers">—</span></div>
         </div>
       </div>
-
-      <!-- LAN Card -->
       <div class="setting-card">
         <div class="setting-card-head">
           <div class="setting-card-info">
@@ -383,8 +434,6 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
           <div class="setting-row"><span class="setting-row-label">Gateway</span><span class="setting-row-value" id="lanGateway">—</span></div>
         </div>
       </div>
-
-      <!-- General Card -->
       <div class="setting-card">
         <div class="setting-card-head">
           <div class="setting-card-info">
@@ -395,7 +444,7 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
         <div class="setting-details">
           <div class="setting-row"><span class="setting-row-label">Active Mode</span><span class="setting-row-value" id="activeMode">Default</span></div>
           <div class="setting-row"><span class="setting-row-label">Station ID</span><span class="setting-row-value">LNH-0001</span></div>
-          <div class="setting-row"><span class="setting-row-label">Dashboard</span><span class="setting-row-value">v2.0</span></div>
+          <div class="setting-row"><span class="setting-row-label">Dashboard</span><span class="setting-row-value">v3.0</span></div>
           <div class="setting-row"><span class="setting-row-label">Uptime</span><span class="setting-row-value" id="uptimeVal">0m</span></div>
         </div>
       </div>
@@ -420,18 +469,30 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
   </div>
 </div>
 
-<!-- NETWORK SWITCH LOADING OVERLAY -->
+<!-- NETWORK LOADING -->
 <div class="net-loading-overlay" id="netLoadingOverlay">
   <div class="net-loading-box">
-    <div class="net-spinner">
-      <div class="net-spinner-ring"></div>
-      <div class="net-spinner-ring"></div>
-      <div class="net-spinner-ring"></div>
-    </div>
+    <div class="net-spinner"><div class="net-spinner-ring"></div><div class="net-spinner-ring"></div><div class="net-spinner-ring"></div></div>
     <div class="net-loading-title" id="netLoadingTitle">Switching Network</div>
     <div class="net-loading-sub" id="netLoadingSub">Reconfiguring connection…</div>
     <div class="net-progress-bar"><div class="net-progress-fill" id="netProgressFill"></div></div>
     <div class="net-loading-steps" id="netLoadingSteps"></div>
+  </div>
+</div>
+
+<!-- ═══════════ FOGGING ALERT POPUP ═══════════ -->
+<div class="fog-alert-overlay" id="fogAlertOverlay">
+  <div class="fog-alert-box">
+    <div class="fog-alert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4m0 4h.01"/></svg></div>
+    <div class="fog-alert-title">⚠ FOGGING RECOMMENDED</div>
+    <div class="fog-alert-subtitle">High mosquito density detected — LGU action required</div>
+    <div class="fog-alert-details" id="fogAlertDetails"></div>
+    <div class="fog-alert-countdown" id="fogCountdown">Auto-dismiss in 5s — badge will appear on menu</div>
+    <div class="fog-alert-actions">
+      <button class="btn btn-warning" id="fogBtnAcknowledge">Acknowledge</button>
+      <button class="btn btn-success" id="fogBtnInitiate">Initiate Fogging</button>
+      <button class="btn" id="fogBtnDismiss">Dismiss</button>
+    </div>
   </div>
 </div>
 
@@ -445,86 +506,58 @@ const bootTime=Date.now();
 /* ═══════════ TOAST ═══════════ */
 function toast(msg){const el=$('#toast');$('#toastMsg').textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2400)}
 
-/* ═══════════ CENTER-SCREEN MODAL ═══════════ */
+/* ═══════════ MODAL ═══════════ */
 let _modalResolve=null;
 function showModal(type,title,msg,actions){
-  const ov=$('#modalOverlay'),ic=$('#modalIcon');
-  ic.className='modal-icon '+type;
+  const ov=$('#modalOverlay'),ic=$('#modalIcon');ic.className='modal-icon '+type;
   const icons={success:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',error:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>',warning:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4m0 4h.01"/></svg>'};
-  ic.innerHTML=icons[type]||icons.success;
-  $('#modalTitle').textContent=title;$('#modalMsg').textContent=msg;
-  if(actions){$('#modalActions').innerHTML=actions}else{$('#modalActions').innerHTML='<button class="btn btn-accent" onclick="closeModal()">OK</button>'}
+  ic.innerHTML=icons[type]||icons.success;$('#modalTitle').textContent=title;$('#modalMsg').textContent=msg;
+  $('#modalActions').innerHTML=actions||'<button class="btn btn-accent" onclick="closeModal()">OK</button>';
   ov.classList.add('show');
 }
 function closeModal(){$('#modalOverlay').classList.remove('show');if(_modalResolve){_modalResolve(false);_modalResolve=null}}
-function confirmModal(title,msg){
-  return new Promise(resolve=>{
-    _modalResolve=resolve;
-    showModal('warning',title,msg,'<button class="btn" onclick="closeModal()">Cancel</button><button class="btn btn-danger" id="modalConfirmBtn">Delete</button>');
-    $('#modalConfirmBtn').onclick=()=>{$('#modalOverlay').classList.remove('show');_modalResolve=null;resolve(true)};
-  });
-}
+function confirmModal(title,msg){return new Promise(resolve=>{_modalResolve=resolve;showModal('warning',title,msg,'<button class="btn" onclick="closeModal()">Cancel</button><button class="btn btn-danger" id="modalConfirmBtn">Delete</button>');$('#modalConfirmBtn').onclick=()=>{$('#modalOverlay').classList.remove('show');_modalResolve=null;resolve(true)}})}
 $('#modalOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
 
-/* ═══════════ NAVIGATION: Dashboard vs Settings ═══════════ */
+/* ═══════════ NAVIGATION ═══════════ */
 const dashLinks=document.querySelectorAll('[data-nav="dashboard"]');
 const settingsLink=$('#navSettings');
+const alertsLink=$('#navAlerts');
 const dashSections=$('#dashboardSections');
 const settingsSection=$('#settingsSection');
+const alertsSection=$('#alertsSection');
 
-function showDashboard(){
-  dashSections.classList.remove('hidden');
-  settingsSection.classList.remove('visible');
-  settingsLink.classList.remove('active');
-  dashLinks.forEach(l=>l.classList.remove('active'));
-  if(dashLinks.length)dashLinks[0].classList.add('active');
-  setTimeout(()=>{if(map)map.invalidateSize()},100);
-}
-function showSettings(){
-  dashSections.classList.add('hidden');
-  settingsSection.classList.add('visible');
-  dashLinks.forEach(l=>l.classList.remove('active'));
-  settingsLink.classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
+function hideAll(){dashSections.classList.add('hidden');settingsSection.classList.remove('visible');alertsSection.classList.remove('visible');dashLinks.forEach(l=>l.classList.remove('active'));settingsLink.classList.remove('active');alertsLink.classList.remove('active')}
+function showDashboard(){hideAll();dashSections.classList.remove('hidden');if(dashLinks.length)dashLinks[0].classList.add('active');setTimeout(()=>{if(map)map.invalidateSize()},100)}
+function showSettings(){hideAll();settingsSection.classList.add('visible');settingsLink.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function showAlerts(){hideAll();alertsSection.classList.add('visible');alertsLink.classList.add('active');pendingBadgeCount=0;updateBadge();window.scrollTo({top:0,behavior:'smooth'});loadFoggingAlerts()}
 
 settingsLink.addEventListener('click',e=>{e.preventDefault();showSettings()});
-dashLinks.forEach(link=>{
-  link.addEventListener('click',e=>{
-    if(settingsSection.classList.contains('visible')){
-      e.preventDefault();
-      showDashboard();
-      const target=document.querySelector(link.getAttribute('href'));
-      if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth'}),150);
-    }
-  });
-});
+alertsLink.addEventListener('click',e=>{e.preventDefault();showAlerts()});
+dashLinks.forEach(link=>{link.addEventListener('click',e=>{if(!dashSections.classList.contains('hidden'))return;e.preventDefault();showDashboard();const target=document.querySelector(link.getAttribute('href'));if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth'}),150)})});
 
 /* ═══════════ BARANGAY DATA ═══════════ */
 const barangays=[
-  {name:"Bustamante",lat:16.9324,lng:121.7236,pop:1130},
-  {name:"Centro 1 (Poblacion)",lat:16.9686,lng:121.7310,pop:612},
-  {name:"Centro 2 (Poblacion)",lat:16.9688,lng:121.7272,pop:1673},
-  {name:"Centro 3 (Bataraza)",lat:16.9725,lng:121.7293,pop:644},
-  {name:"Concepcion",lat:16.9693,lng:121.7051,pop:843},
-  {name:"Dadap",lat:16.9563,lng:121.7350,pop:1121},
-  {name:"Harana",lat:16.9490,lng:121.7026,pop:1658},
-  {name:"Lalog 1",lat:16.9880,lng:121.7195,pop:1416},
-  {name:"Lalog 2",lat:16.9890,lng:121.7154,pop:723},
-  {name:"Luyao",lat:16.9687,lng:121.7334,pop:660},
-  {name:"Macañao",lat:16.9749,lng:121.7330,pop:879},
-  {name:"Macugay",lat:16.9980,lng:121.7096,pop:424},
-  {name:"Mambabanga",lat:16.9500,lng:121.7076,pop:2759},
-  {name:"Pulay",lat:16.9853,lng:121.7078,pop:1074},
-  {name:"Puroc",lat:16.9723,lng:121.7114,pop:1466},
-  {name:"San Isidro",lat:17.0086,lng:121.7197,pop:408},
-  {name:"San Miguel",lat:16.9633,lng:121.7269,pop:1364},
-  {name:"Santo Domingo",lat:17.0162,lng:121.7274,pop:1374},
+  {name:"Bustamante",lat:16.9324,lng:121.7236,pop:1130},{name:"Centro 1 (Poblacion)",lat:16.9686,lng:121.7310,pop:612},
+  {name:"Centro 2 (Poblacion)",lat:16.9688,lng:121.7272,pop:1673},{name:"Centro 3 (Bataraza)",lat:16.9725,lng:121.7293,pop:644},
+  {name:"Concepcion",lat:16.9693,lng:121.7051,pop:843},{name:"Dadap",lat:16.9563,lng:121.7350,pop:1121},
+  {name:"Harana",lat:16.9490,lng:121.7026,pop:1658},{name:"Lalog 1",lat:16.9880,lng:121.7195,pop:1416},
+  {name:"Lalog 2",lat:16.9890,lng:121.7154,pop:723},{name:"Luyao",lat:16.9687,lng:121.7334,pop:660},
+  {name:"Macañao",lat:16.9749,lng:121.7330,pop:879},{name:"Macugay",lat:16.9980,lng:121.7096,pop:424},
+  {name:"Mambabanga",lat:16.9500,lng:121.7076,pop:2759},{name:"Pulay",lat:16.9853,lng:121.7078,pop:1074},
+  {name:"Puroc",lat:16.9723,lng:121.7114,pop:1466},{name:"San Isidro",lat:17.0086,lng:121.7197,pop:408},
+  {name:"San Miguel",lat:16.9633,lng:121.7269,pop:1364},{name:"Santo Domingo",lat:17.0162,lng:121.7274,pop:1374},
   {name:"Union Kalinga",lat:16.9896,lng:121.7095,pop:469}
 ];
 
+function findNearestBarangay(lat,lng){
+  let best=null,bestDist=Infinity;
+  barangays.forEach(b=>{const d=Math.hypot(b.lat-lat,b.lng-lng);if(d<bestDist){bestDist=d;best=b}});
+  return best?best.name:'Unknown';
+}
+
 /* ═══════════ MAP ═══════════ */
-let map,gpsMarker=null,gpsCircle=null;
+let map,gpsMarker=null,gpsCircle=null,lastGPS=null;
 try{
   map=L.map('map',{zoomControl:false}).setView([16.972,121.720],13);
   L.control.zoom({position:'bottomright'}).addTo(map);
@@ -538,27 +571,33 @@ try{
     L.marker([b.lat,b.lng],{icon}).addTo(map).bindPopup(`<b>${b.name}</b><br/>Population: ${b.pop.toLocaleString()}<br/>Lat: ${b.lat.toFixed(4)}, Lng: ${b.lng.toFixed(4)}`);
     L.marker([b.lat,b.lng],{icon:L.divIcon({className:'brgy-label',html:b.name,iconSize:[0,0],iconAnchor:[-(size/2+4),4]})}).addTo(map);
   });
-  const bounds=L.latLngBounds(barangays.map(b=>[b.lat,b.lng]));
-  map.fitBounds(bounds.pad(0.15));
+  map.fitBounds(L.latLngBounds(barangays.map(b=>[b.lat,b.lng])).pad(0.15));
 }catch(e){console.error("Map init failed",e)}
 
 /* ═══════════ GPS ═══════════ */
+function getGPS(){
+  return new Promise((resolve,reject)=>{
+    if(!navigator.geolocation){reject(new Error('No geolocation'));return}
+    navigator.geolocation.getCurrentPosition(pos=>{
+      lastGPS={lat:pos.coords.latitude,lng:pos.coords.longitude,accuracy:pos.coords.accuracy};
+      resolve(lastGPS);
+    },err=>reject(err),{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
+  });
+}
+
 $('#btnGPS').addEventListener('click',()=>{
   if(!navigator.geolocation){showModal('error','GPS Unavailable','Your browser does not support geolocation.');return}
   toast('Requesting GPS location…');
-  navigator.geolocation.getCurrentPosition(pos=>{
-    const{latitude:lat,longitude:lng,accuracy}=pos.coords;
-    if(gpsMarker)map.removeLayer(gpsMarker);
-    if(gpsCircle)map.removeLayer(gpsCircle);
+  getGPS().then(gps=>{
+    if(gpsMarker)map.removeLayer(gpsMarker);if(gpsCircle)map.removeLayer(gpsCircle);
     const gpsIcon=L.divIcon({className:'',html:'<div style="width:16px;height:16px;background:#3b82f6;border:3px solid #fff;border-radius:50%;box-shadow:0 0 12px rgba(59,130,246,.7)"></div>',iconSize:[16,16],iconAnchor:[8,8]});
-    gpsMarker=L.marker([lat,lng],{icon:gpsIcon}).addTo(map).bindPopup(`<b>Your Location</b><br/>Lat: ${lat.toFixed(5)}<br/>Lng: ${lng.toFixed(5)}<br/>Accuracy: ±${Math.round(accuracy)}m`).openPopup();
-    gpsCircle=L.circle([lat,lng],{radius:accuracy,color:'#3b82f6',fillColor:'#3b82f6',fillOpacity:.08,weight:1}).addTo(map);
-    map.setView([lat,lng],15);
-    toast('GPS location acquired');
-  },err=>{
-    const msgs={1:'Location permission denied. Please allow access.',2:'Position unavailable. Check your device GPS.',3:'GPS request timed out. Try again.'};
+    gpsMarker=L.marker([gps.lat,gps.lng],{icon:gpsIcon}).addTo(map).bindPopup(`<b>Your Location</b><br/>Lat: ${gps.lat.toFixed(5)}<br/>Lng: ${gps.lng.toFixed(5)}<br/>Accuracy: ±${Math.round(gps.accuracy)}m`).openPopup();
+    gpsCircle=L.circle([gps.lat,gps.lng],{radius:gps.accuracy,color:'#3b82f6',fillColor:'#3b82f6',fillOpacity:.08,weight:1}).addTo(map);
+    map.setView([gps.lat,gps.lng],15);toast('GPS location acquired');
+  }).catch(err=>{
+    const msgs={1:'Location permission denied.',2:'Position unavailable.',3:'GPS request timed out.'};
     showModal('error','GPS Error',msgs[err.code]||'Unable to get location.');
-  },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+  });
 });
 
 /* ═══════════ CHART ═══════════ */
@@ -566,33 +605,14 @@ let mosquitoChart;
 try{
   const ctx=document.getElementById('mosquitoTrendChart').getContext('2d');
   mosquitoChart=new Chart(ctx,{type:'line',data:{labels:[],datasets:[{label:'Mosquito Index',data:[],borderColor:'#22d3ee',backgroundColor:'rgba(34,211,238,.08)',borderWidth:2,tension:.4,fill:true,pointRadius:0,pointHoverRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false,min:0,max:100}},animation:{duration:0}}});
-  function updateMosquitoChart(){
-    const now=new Date(),tl=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-    const nv=Math.round(50+(Math.random()*30-15));
-    $('#mosquitoIndexValue').textContent=nv;
-    mosquitoChart.data.labels.push(tl);mosquitoChart.data.datasets[0].data.push(nv);
-    if(mosquitoChart.data.labels.length>20){mosquitoChart.data.labels.shift();mosquitoChart.data.datasets[0].data.shift()}
-    mosquitoChart.update();
-  }
-  setInterval(updateMosquitoChart,5000);
-  for(let i=0;i<10;i++)setTimeout(updateMosquitoChart,i*100);
+  function updateMosquitoChart(){const now=new Date(),tl=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});const nv=Math.round(50+(Math.random()*30-15));$('#mosquitoIndexValue').textContent=nv;mosquitoChart.data.labels.push(tl);mosquitoChart.data.datasets[0].data.push(nv);if(mosquitoChart.data.labels.length>20){mosquitoChart.data.labels.shift();mosquitoChart.data.datasets[0].data.shift()}mosquitoChart.update()}
+  setInterval(updateMosquitoChart,5000);for(let i=0;i<10;i++)setTimeout(updateMosquitoChart,i*100);
 }catch(e){console.error("Chart failed",e)}
 
 /* ═══════════ WEATHER ═══════════ */
-async function fetchLiveWeather(){
-  try{
-    const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=16.97&longitude=121.73&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=precipitation_sum&timezone=Asia%2FManila');
-    if(!res.ok)throw new Error('API fail');
-    const d=await res.json(),c=d.current;
-    $('#weatherTemp').textContent=`${Math.round(c.temperature_2m)}°C`;
-    $('#weatherHumidity').textContent=`Humidity: ${c.relative_humidity_2m}%`;
-    const w=c.weather_code;let desc='Clear';
-    if(w>=1&&w<=3)desc='Partly Cloudy';else if(w>=45&&w<=48)desc='Foggy';else if(w>=51&&w<=67)desc='Rainy';else if(w>=80&&w<=99)desc='Heavy Rain / Storm';
-    $('#weatherDesc').textContent=desc;
-  }catch(e){$('#weatherTemp').textContent='--°C';$('#weatherDesc').textContent='Unable to fetch live data'}
-}
+async function fetchLiveWeather(){try{const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=16.97&longitude=121.73&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=precipitation_sum&timezone=Asia%2FManila');if(!res.ok)throw new Error();const d=await res.json(),c=d.current;$('#weatherTemp').textContent=`${Math.round(c.temperature_2m)}°C`;$('#weatherHumidity').textContent=`Humidity: ${c.relative_humidity_2m}%`;const w=c.weather_code;let desc='Clear';if(w>=1&&w<=3)desc='Partly Cloudy';else if(w>=45&&w<=48)desc='Foggy';else if(w>=51&&w<=67)desc='Rainy';else if(w>=80&&w<=99)desc='Heavy Rain / Storm';$('#weatherDesc').textContent=desc}catch(e){$('#weatherTemp').textContent='--°C';$('#weatherDesc').textContent='Unable to fetch live data'}}
 
-/* ═══════════ SURVEILLANCE FEED ═══════════ */
+/* ═══════════ SURVEILLANCE ═══════════ */
 let globalIngestRecords=[];
 function normalizeRecords(d){if(!d)return[];if(Array.isArray(d))return d;if(Array.isArray(d.records))return d.records;return[]}
 function updateSurveillanceTables(records){
@@ -602,180 +622,263 @@ function updateSurveillanceTables(records){
   $('#speciesTbody').innerHTML=Object.entries(agg).map(([sp,d])=>{const br=d.samples>0?(d.detected/d.samples):.95;const seed=[...sp].reduce((a,c)=>a+c.charCodeAt(0),0);let p=Math.min(.98,Math.max(.91,br+(((seed%5)-2)/100)));let rc=Math.min(.98,Math.max(.91,br+(((seed%7)-3)/100)));const f1=(2*p*rc)/(p+rc);return`<tr><td><div class="sp-cell"><span class="sp-dot"></span><span class="sp-name">${sp}</span></div></td><td class="num">${d.samples}</td><td class="num">${p.toFixed(2)}</td><td class="num">${rc.toFixed(2)}</td><td class="num">${f1.toFixed(2)}</td></tr>`}).join('');
 }
 function updateAuditLog(records){
-  const tb=$('#auditTbody');
-  if(!records||!records.length){tb.innerHTML='<tr class="empty-row"><td colspan="7">No audit records found.</td></tr>';return}
+  const tb=$('#auditTbody');if(!records||!records.length){tb.innerHTML='<tr class="empty-row"><td colspan="7">No audit records found.</td></tr>';return}
   const sorted=[...records].sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
   tb.innerHTML=sorted.map(r=>{const ts=new Date(r.timestamp).toLocaleString('en-US',{month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});return`<tr><td style="text-align:center"><input type="checkbox" class="row-checkbox" value="${r.id}"></td><td><span class="log-time">${ts}</span></td><td>${r.station||'LNH-0001'}</td><td><div class="sp-cell"><span class="sp-dot"></span><span class="sp-name">${r.species}</span></div></td><td class="num">${r.samples}</td><td class="num">${r.detected}</td><td style="text-align:center"><button class="btn-icon" onclick="deleteSingle('${r.id}')" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></td></tr>`}).join('');
   $('#checkAll').checked=false;
 }
 
-/* ═══════════ DELETE LOGIC ═══════════ */
+/* ═══════════ DELETE ═══════════ */
 window.toggleAll=function(src){document.querySelectorAll('.row-checkbox').forEach(cb=>cb.checked=src.checked)};
 window.selectAll=function(){const c=$('#checkAll');c.checked=!c.checked;toggleAll(c)};
-window.deleteSelected=async function(){
-  const cbs=document.querySelectorAll('.row-checkbox:checked');
-  if(!cbs.length){showModal('warning','No Selection','Please select at least one record to delete.');return}
-  const ok=await confirmModal('Delete Records',`Are you sure you want to delete ${cbs.length} selected record(s)? This cannot be undone.`);
-  if(!ok)return;
-  const ids=Array.from(cbs).map(cb=>cb.value);
-  try{const res=await fetch('/api/records/bulk-delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids})});if(res.ok){showModal('success','Deleted',`${ids.length} record(s) successfully deleted.`);pollRecords()}else throw new Error()}catch(e){showModal('error','Delete Failed','Could not delete the selected records. Please try again.')}
-};
-window.deleteSingle=async function(id){
-  const ok=await confirmModal('Delete Record','Are you sure you want to delete this record? This cannot be undone.');
-  if(!ok)return;
-  try{const res=await fetch(`/api/records/${id}`,{method:'DELETE'});if(res.ok){showModal('success','Deleted','Record successfully deleted.');pollRecords()}else throw new Error()}catch(e){showModal('error','Delete Failed','Could not delete the record. Please try again.')}
-};
-async function pollRecords(){try{const res=await fetch('/api/records',{cache:'no-store'});if(!res.ok)throw new Error();const list=normalizeRecords(await res.json());globalIngestRecords=list;updateSurveillanceTables(list);updateAuditLog(list)}catch(e){console.error('pollRecords:',e)}}
+window.deleteSelected=async function(){const cbs=document.querySelectorAll('.row-checkbox:checked');if(!cbs.length){showModal('warning','No Selection','Please select at least one record to delete.');return}const ok=await confirmModal('Delete Records',`Delete ${cbs.length} selected record(s)? This cannot be undone.`);if(!ok)return;const ids=Array.from(cbs).map(cb=>cb.value);try{const res=await fetch('/api/records/bulk-delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids})});if(res.ok){showModal('success','Deleted',`${ids.length} record(s) deleted.`);pollRecords()}else throw new Error()}catch(e){showModal('error','Delete Failed','Could not delete records.')}};
+window.deleteSingle=async function(id){const ok=await confirmModal('Delete Record','Delete this record? This cannot be undone.');if(!ok)return;try{const res=await fetch(`/api/records/${id}`,{method:'DELETE'});if(res.ok){showModal('success','Deleted','Record deleted.');pollRecords()}else throw new Error()}catch(e){showModal('error','Delete Failed','Could not delete record.')}};
+
+/* ═══════════ FOGGING ALERT SYSTEM ═══════════ */
+// Unlock audio on first user interaction (browser autoplay policy)
+document.addEventListener('click',function unlockAudio(){
+  try{
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+  }catch(e){}
+  document.removeEventListener('click',unlockAudio);
+},{once:true});
+
+const FOG_SAMPLES_THRESHOLD = 100;
+const FOG_DETECTED_THRESHOLD = 50;
+let alertedRecordIds = new Set();
+let shownAlertIds = new Set();
+let fogAlertQueue = [];
+let fogAlertActive = false;
+let fogCountdownTimer = null;
+let pendingBadgeCount = 0;
+let audioCtx = null;
+
+// "Toot toot toot" warning sound using Web Audio API
+function playWarningSound(){
+  try{
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+    const now=audioCtx.currentTime;
+    // Three short "toot" bursts
+    [0, 0.25, 0.5].forEach(offset=>{
+      const osc=audioCtx.createOscillator();
+      const gain=audioCtx.createGain();
+      osc.connect(gain);gain.connect(audioCtx.destination);
+      osc.type='square';
+      osc.frequency.setValueAtTime(880,now+offset);
+      osc.frequency.setValueAtTime(660,now+offset+0.08);
+      gain.gain.setValueAtTime(0.15,now+offset);
+      gain.gain.exponentialRampToValueAtTime(0.001,now+offset+0.18);
+      osc.start(now+offset);osc.stop(now+offset+0.2);
+    });
+  }catch(e){console.warn('Audio not available:',e)}
+}
+
+function updateBadge(){
+  const badge=$('#alertBadge');
+  if(pendingBadgeCount>0){badge.textContent=pendingBadgeCount>99?'99+':pendingBadgeCount;badge.classList.add('show')}
+  else{badge.classList.remove('show')}
+}
+
+async function checkFoggingThreshold(records){
+  for(const r of records){
+    const samples=parseInt(r.samples)||0;
+    const detected=parseInt(r.detected)||0;
+    if(samples>FOG_SAMPLES_THRESHOLD && detected>=FOG_DETECTED_THRESHOLD && !alertedRecordIds.has(r.id)){
+      alertedRecordIds.add(r.id);
+      // Get GPS position
+      let gps=lastGPS;
+      if(!gps){try{gps=await getGPS()}catch(e){gps=null}}
+      const barangay=gps?findNearestBarangay(gps.lat,gps.lng):'GPS unavailable';
+      const confidence=r.confidence||(samples>0?parseFloat(((detected/samples)*100).toFixed(1)):0);
+
+      // Store alert on server
+      try{
+        const res=await fetch('/api/fogging-alerts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({recordId:r.id,species:r.species,samples,detected,confidence,lat:gps?.lat||null,lng:gps?.lng||null,accuracy:gps?.accuracy||null,barangay})});
+        const data=await res.json();
+        if(data.ok&&!data.duplicate){
+          fogAlertQueue.push(data.alert);
+          processFogQueue();
+        }else if(data.ok&&data.duplicate&&gps&&data.alert&&data.alert.location&&data.alert.location.lat===null){
+          // Server created this alert without GPS — enrich it now
+          try{await fetch(`/api/fogging-alerts/${data.alert.id}/location`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({lat:gps.lat,lng:gps.lng,accuracy:gps.accuracy,barangay})})}catch(e){}
+        }
+      }catch(e){console.error('Failed to store fogging alert:',e)}
+    }
+  }
+}
+
+function processFogQueue(){
+  if(fogAlertActive||fogAlertQueue.length===0)return;
+  if(alertsSection.classList.contains('visible'))return; // user is already viewing the alerts page
+  fogAlertActive=true;
+  const alert=fogAlertQueue.shift();
+  showFogAlertPopup(alert);
+}
+
+function showFogAlertPopup(alert){
+  shownAlertIds.add(alert.id);
+  const overlay=$('#fogAlertOverlay');
+  const details=$('#fogAlertDetails');
+  const loc=alert.location||{};
+  const gpsText=loc.lat?`${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)}`:'Not available';
+
+  details.innerHTML=`
+    <div class="fog-alert-row"><span class="fog-alert-row-label">Species</span><span class="fog-alert-row-value danger">${alert.species}</span></div>
+    <div class="fog-alert-row"><span class="fog-alert-row-label">Samples</span><span class="fog-alert-row-value">${alert.samples}</span></div>
+    <div class="fog-alert-row"><span class="fog-alert-row-label">Detected</span><span class="fog-alert-row-value danger">${alert.detected}</span></div>
+    <div class="fog-alert-row"><span class="fog-alert-row-label">Confidence</span><span class="fog-alert-row-value">${alert.confidence}%</span></div>
+    <div class="fog-alert-row"><span class="fog-alert-row-label">Barangay</span><span class="fog-alert-row-value">${loc.barangay||'Unknown'}</span></div>
+    <div class="fog-alert-row"><span class="fog-alert-row-label">GPS Position</span><span class="fog-alert-row-value">${gpsText}</span></div>
+    <div class="fog-alert-row"><span class="fog-alert-row-label">Station</span><span class="fog-alert-row-value">${alert.station}</span></div>
+    <div class="fog-alert-row"><span class="fog-alert-row-label">Time</span><span class="fog-alert-row-value">${new Date(alert.timestamp).toLocaleString('en-US',{month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span></div>`;
+
+  overlay.classList.add('show');
+  playWarningSound();
+  // Repeat sound every 2 seconds while popup is visible
+  const soundInterval=setInterval(()=>{if(!overlay.classList.contains('show')){clearInterval(soundInterval);return}playWarningSound()},2000);
+
+  // 5-second countdown — if ignored, show badge
+  let countdown=5;
+  $('#fogCountdown').textContent=`Auto-dismiss in ${countdown}s — badge will appear on menu`;
+  clearInterval(fogCountdownTimer);
+  fogCountdownTimer=setInterval(()=>{
+    countdown--;
+    if(countdown>0){$('#fogCountdown').textContent=`Auto-dismiss in ${countdown}s — badge will appear on menu`}
+    else{
+      clearInterval(fogCountdownTimer);clearInterval(soundInterval);
+      // Ignored — add badge
+      pendingBadgeCount++;updateBadge();
+      closeFogPopup();
+      toast('Alert dismissed — check Fogging Alerts menu');
+    }
+  },1000);
+
+  // Button handlers
+  $('#fogBtnAcknowledge').onclick=async()=>{
+    clearInterval(fogCountdownTimer);clearInterval(soundInterval);
+    try{await fetch(`/api/fogging-alerts/${alert.id}/acknowledge`,{method:'POST'})}catch(e){}
+    closeFogPopup();toast('Alert acknowledged');loadFoggingAlerts();
+  };
+  $('#fogBtnInitiate').onclick=async()=>{
+    clearInterval(fogCountdownTimer);clearInterval(soundInterval);
+    try{await fetch(`/api/fogging-alerts/${alert.id}/resolve`,{method:'POST'})}catch(e){}
+    closeFogPopup();
+    showModal('success','Fogging Initiated',`LGU fogging response initiated for ${alert.species} in ${loc.barangay||'the area'}. Alert marked as resolved.`);
+    loadFoggingAlerts();
+  };
+  $('#fogBtnDismiss').onclick=()=>{
+    clearInterval(fogCountdownTimer);clearInterval(soundInterval);
+    pendingBadgeCount++;updateBadge();
+    closeFogPopup();toast('Alert dismissed — badge added to menu');
+  };
+}
+
+function closeFogPopup(){
+  $('#fogAlertOverlay').classList.remove('show');
+  fogAlertActive=false;
+  setTimeout(()=>processFogQueue(),500);
+}
+
+/* ═══════════ ALERTS PAGE ═══════════ */
+async function loadFoggingAlerts(){
+  try{
+    const res=await fetch('/api/fogging-alerts',{cache:'no-store'});
+    const data=await res.json();
+    const alerts=data.alerts||[];
+    renderAlertsPage(alerts);
+    // Queue any pending alerts not yet popup-shown in this session (e.g. server-created)
+    alerts.forEach(a=>{
+      if(a.status==='pending'&&!shownAlertIds.has(a.id)&&!fogAlertQueue.some(q=>q.id===a.id)){
+        shownAlertIds.add(a.id);
+        fogAlertQueue.push(a);
+      }
+    });
+    processFogQueue();
+    // Update badge from pending count
+    const pendingCount=alerts.filter(a=>a.status==='pending').length;
+    // Only update badge if we're not actively showing popups
+    if(!fogAlertActive&&fogAlertQueue.length===0&&!alertsSection.classList.contains('visible')){
+      pendingBadgeCount=pendingCount;updateBadge();
+    }
+  }catch(e){console.error('loadFoggingAlerts:',e)}
+}
+
+function renderAlertsPage(alerts){
+  const pending=alerts.filter(a=>a.status==='pending').length;
+  const ack=alerts.filter(a=>a.status==='acknowledged').length;
+  const resolved=alerts.filter(a=>a.status==='resolved').length;
+  $('#statPending').textContent=pending;
+  $('#statAcknowledged').textContent=ack;
+  $('#statResolved').textContent=resolved;
+
+  const container=$('#alertsList');
+  if(!alerts.length){container.innerHTML='<div style="text-align:center;padding:30px;color:var(--text3);font-size:12px">No fogging alerts recorded yet.</div>';return}
+
+  const sorted=[...alerts].sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
+  container.innerHTML=sorted.map(a=>{
+    const loc=a.location||{};
+    const gpsText=loc.lat?`${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)}`:'N/A';
+    const ts=new Date(a.timestamp).toLocaleString('en-US',{month:'short',day:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    const statusTag=a.status==='pending'?'tag-pending':a.status==='acknowledged'?'tag-acknowledged':'tag-resolved';
+    const statusLabel=a.status.charAt(0).toUpperCase()+a.status.slice(1);
+    let actions='';
+    if(a.status==='pending')actions=`<button class="btn btn-warning" onclick="ackAlert('${a.id}')">Acknowledge</button><button class="btn btn-success" onclick="resolveAlert('${a.id}')">Initiate Fogging</button>`;
+    else if(a.status==='acknowledged')actions=`<button class="btn btn-success" onclick="resolveAlert('${a.id}')">Mark Resolved</button>`;
+    actions+=`<button class="btn btn-danger" onclick="deleteAlert('${a.id}')">Delete</button>`;
+
+    return`<div class="alert-card ${a.status}">
+      <div class="alert-card-head"><span class="alert-card-species">${a.species}</span><div style="display:flex;gap:8px;align-items:center"><span class="tag ${statusTag}">${statusLabel}</span><span class="alert-card-time">${ts}</span></div></div>
+      <div class="alert-card-body">
+        <div class="alert-card-field"><div class="alert-card-field-label">Samples</div><div class="alert-card-field-value">${a.samples}</div></div>
+        <div class="alert-card-field"><div class="alert-card-field-label">Detected</div><div class="alert-card-field-value" style="color:var(--red)">${a.detected}</div></div>
+        <div class="alert-card-field"><div class="alert-card-field-label">Confidence</div><div class="alert-card-field-value">${a.confidence}%</div></div>
+        <div class="alert-card-field"><div class="alert-card-field-label">Barangay</div><div class="alert-card-field-value">${loc.barangay||'Unknown'}</div></div>
+        <div class="alert-card-field"><div class="alert-card-field-label">GPS</div><div class="alert-card-field-value">${gpsText}</div></div>
+        <div class="alert-card-field"><div class="alert-card-field-label">Station</div><div class="alert-card-field-value">${a.station}</div></div>
+      </div>
+      <div class="alert-card-actions">${actions}</div>
+    </div>`;
+  }).join('');
+}
+
+window.ackAlert=async function(id){try{await fetch(`/api/fogging-alerts/${id}/acknowledge`,{method:'POST'});toast('Alert acknowledged');loadFoggingAlerts()}catch(e){toast('Failed to acknowledge')}};
+window.resolveAlert=async function(id){try{await fetch(`/api/fogging-alerts/${id}/resolve`,{method:'POST'});showModal('success','Fogging Initiated','Alert marked as resolved. LGU fogging response recorded.');loadFoggingAlerts()}catch(e){toast('Failed to resolve')}};
+window.deleteAlert=async function(id){const ok=await confirmModal('Delete Alert','Remove this alert from the log?');if(!ok)return;try{await fetch(`/api/fogging-alerts/${id}`,{method:'DELETE'});toast('Alert deleted');loadFoggingAlerts()}catch(e){toast('Failed to delete')}};
+$('#btnClearResolved').addEventListener('click',async()=>{try{const res=await fetch('/api/fogging-alerts/clear-resolved',{method:'POST'});const d=await res.json();toast(`${d.deleted} resolved alert(s) cleared`);loadFoggingAlerts()}catch(e){toast('Failed to clear')}});
+
+/* ═══════════ POLL RECORDS + FOG CHECK ═══════════ */
+async function pollRecords(){
+  try{
+    const res=await fetch('/api/records',{cache:'no-store'});if(!res.ok)throw new Error();
+    const list=normalizeRecords(await res.json());globalIngestRecords=list;
+    updateSurveillanceTables(list);updateAuditLog(list);
+    await checkFoggingThreshold(list);
+  }catch(e){console.error('pollRecords:',e)}
+}
 
 /* ═══════════ EXPORT ═══════════ */
-function buildSummaryCsv(){
-  const now=new Date(),stamp=now.toLocaleString('en-US',{month:'short',day:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-  const lines=['BANTAY-MOS SURVEILLANCE RESULTS SUMMARY','Mosquito Acoustic Surveillance Program','Location: Luna, Isabela',`Generated: ${stamp}`,''];
-  if(!globalIngestRecords.length){lines.push('No surveillance data available yet.')}
-  else{lines.push('SURVEILLANCE RECORDS','Timestamp,Station,Species,Samples,Detected');globalIngestRecords.forEach(r=>lines.push(`${r.timestamp||''},${r.station||''},${r.species||''},${r.samples??''},${r.detected??''}`))}
-  return lines.join('\n');
-}
-$('#btnExportAll').addEventListener('click',()=>{
-  const blob=new Blob([buildSummaryCsv()],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='bantay-mos-results-summary.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);toast('Results summary exported');
-});
+function buildSummaryCsv(){const now=new Date(),stamp=now.toLocaleString('en-US',{month:'short',day:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});const lines=['BANTAY-MOS SURVEILLANCE RESULTS SUMMARY','Mosquito Acoustic Surveillance Program','Location: Luna, Isabela',`Generated: ${stamp}`,''];if(!globalIngestRecords.length){lines.push('No surveillance data available yet.')}else{lines.push('SURVEILLANCE RECORDS','Timestamp,Station,Species,Samples,Detected,Confidence');globalIngestRecords.forEach(r=>lines.push(`${r.timestamp||''},${r.station||''},${r.species||''},${r.samples??''},${r.detected??''},${r.confidence??''}`))}return lines.join('\n')}
+$('#btnExportAll').addEventListener('click',()=>{const blob=new Blob([buildSummaryCsv()],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='bantay-mos-results-summary.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);toast('Results summary exported')});
 
-/* ═══════════ NETWORK SWITCH — 5 SECOND LOADING ═══════════ */
+/* ═══════════ NETWORK SWITCH ═══════════ */
 let netSwitching=false;
+function showNetLoading(mode,enabling){return new Promise(resolve=>{const overlay=$('#netLoadingOverlay'),fill=$('#netProgressFill'),steps=$('#netLoadingSteps'),title=$('#netLoadingTitle'),sub=$('#netLoadingSub');const label=mode==='tailscale'?'Tailscale VPN':'LAN Mode';title.textContent=enabling?`Enabling ${label}`:`Disabling ${label}`;sub.textContent=enabling?'Establishing secure connection…':'Tearing down connection…';fill.style.width='0%';steps.textContent='';overlay.classList.add('show');const stepMessages=enabling?(mode==='tailscale'?['Initializing WireGuard tunnel…','Authenticating with coordination server…','Assigning Tailscale IP address…','Discovering mesh peers…','Connection established ✓']:['Scanning local network interfaces…','Acquiring DHCP lease…','Resolving gateway route…','Verifying LAN connectivity…','LAN mode active ✓']):(mode==='tailscale'?['Closing WireGuard tunnel…','Releasing Tailscale IP…','Cleaning up peer routes…','Restoring default route…','Tailscale disconnected ✓']:['Releasing DHCP lease…','Removing LAN routes…','Resetting network interface…','Restoring default config…','LAN mode inactive ✓']);const totalMs=5000,intervalMs=50;let elapsed=0,stepIdx=0;const timer=setInterval(()=>{elapsed+=intervalMs;fill.style.width=Math.min(100,(elapsed/totalMs)*100)+'%';const ni=Math.min(stepMessages.length-1,Math.floor((elapsed/totalMs)*stepMessages.length));if(ni!==stepIdx||elapsed<=intervalMs){stepIdx=ni;steps.textContent=stepMessages[stepIdx]}if(elapsed>=totalMs){clearInterval(timer);fill.style.width='100%';steps.textContent=stepMessages[stepMessages.length-1];setTimeout(()=>{overlay.classList.remove('show');resolve()},300)}},intervalMs)})}
+function updateNetworkUI(){const tsOn=$('#toggleTailscale').checked,lanOn=$('#toggleLAN').checked;const tsS=$('#tsStatus');if(tsOn){tsS.className='setting-status online';tsS.innerHTML='<span class="dot"></span>Connected';$('#tsInterface').textContent='tailscale0';$('#tsIP').textContent='100.64.0.1';$('#tsPeers').textContent='3 nodes'}else{tsS.className='setting-status offline';tsS.innerHTML='<span class="dot"></span>Disconnected';$('#tsInterface').textContent='—';$('#tsIP').textContent='—';$('#tsPeers').textContent='—'}const lanS=$('#lanStatus');if(lanOn){lanS.className='setting-status online';lanS.innerHTML='<span class="dot"></span>Active';$('#lanInterface').textContent='eth0';$('#lanIP').textContent='192.168.1.100';$('#lanGateway').textContent='192.168.1.1'}else{lanS.className='setting-status offline';lanS.innerHTML='<span class="dot"></span>Inactive';$('#lanInterface').textContent='—';$('#lanIP').textContent='—';$('#lanGateway').textContent='—'}let mode='Default';if(tsOn&&lanOn)mode='Tailscale + LAN';else if(tsOn)mode='Tailscale VPN';else if(lanOn)mode='LAN';$('#activeMode').textContent=mode}
+$('#toggleTailscale').addEventListener('change',async function(){if(netSwitching){this.checked=!this.checked;return}netSwitching=true;const en=this.checked;await showNetLoading('tailscale',en);updateNetworkUI();netSwitching=false;toast(en?'Tailscale VPN enabled':'Tailscale VPN disabled')});
+$('#toggleLAN').addEventListener('change',async function(){if(netSwitching){this.checked=!this.checked;return}netSwitching=true;const en=this.checked;await showNetLoading('lan',en);updateNetworkUI();netSwitching=false;toast(en?'LAN mode enabled':'LAN mode disabled')});
 
-function showNetLoading(mode,enabling){
-  return new Promise(resolve=>{
-    const overlay=$('#netLoadingOverlay');
-    const fill=$('#netProgressFill');
-    const steps=$('#netLoadingSteps');
-    const title=$('#netLoadingTitle');
-    const sub=$('#netLoadingSub');
-
-    const label=mode==='tailscale'?'Tailscale VPN':'LAN Mode';
-    title.textContent=enabling?`Enabling ${label}`:`Disabling ${label}`;
-    sub.textContent=enabling?'Establishing secure connection…':'Tearing down connection…';
-    fill.style.width='0%';
-    steps.textContent='';
-    overlay.classList.add('show');
-
-    const stepMessages=enabling
-      ?(mode==='tailscale'
-        ?['Initializing WireGuard tunnel…','Authenticating with coordination server…','Assigning Tailscale IP address…','Discovering mesh peers…','Connection established ✓']
-        :['Scanning local network interfaces…','Acquiring DHCP lease…','Resolving gateway route…','Verifying LAN connectivity…','LAN mode active ✓'])
-      :(mode==='tailscale'
-        ?['Closing WireGuard tunnel…','Releasing Tailscale IP…','Cleaning up peer routes…','Restoring default route…','Tailscale disconnected ✓']
-        :['Releasing DHCP lease…','Removing LAN routes…','Resetting network interface…','Restoring default config…','LAN mode inactive ✓']);
-
-    const totalMs=5000;
-    const intervalMs=50;
-    let elapsed=0;
-    let stepIdx=0;
-
-    const timer=setInterval(()=>{
-      elapsed+=intervalMs;
-      const pct=Math.min(100,(elapsed/totalMs)*100);
-      fill.style.width=pct+'%';
-
-      const newStepIdx=Math.min(stepMessages.length-1,Math.floor((elapsed/totalMs)*stepMessages.length));
-      if(newStepIdx!==stepIdx||elapsed<=intervalMs){
-        stepIdx=newStepIdx;
-        steps.textContent=stepMessages[stepIdx];
-      }
-
-      if(elapsed>=totalMs){
-        clearInterval(timer);
-        fill.style.width='100%';
-        steps.textContent=stepMessages[stepMessages.length-1];
-        setTimeout(()=>{
-          overlay.classList.remove('show');
-          resolve();
-        },300);
-      }
-    },intervalMs);
-  });
-}
-
-function updateNetworkUI(){
-  const tsOn=$('#toggleTailscale').checked;
-  const lanOn=$('#toggleLAN').checked;
-
-  const tsStatus=$('#tsStatus');
-  if(tsOn){
-    tsStatus.className='setting-status online';tsStatus.innerHTML='<span class="dot"></span>Connected';
-    $('#tsInterface').textContent='tailscale0';$('#tsIP').textContent='100.64.0.1';$('#tsPeers').textContent='3 nodes';
-  }else{
-    tsStatus.className='setting-status offline';tsStatus.innerHTML='<span class="dot"></span>Disconnected';
-    $('#tsInterface').textContent='—';$('#tsIP').textContent='—';$('#tsPeers').textContent='—';
-  }
-
-  const lanStatus=$('#lanStatus');
-  if(lanOn){
-    lanStatus.className='setting-status online';lanStatus.innerHTML='<span class="dot"></span>Active';
-    $('#lanInterface').textContent='eth0';$('#lanIP').textContent='192.168.1.100';$('#lanGateway').textContent='192.168.1.1';
-  }else{
-    lanStatus.className='setting-status offline';lanStatus.innerHTML='<span class="dot"></span>Inactive';
-    $('#lanInterface').textContent='—';$('#lanIP').textContent='—';$('#lanGateway').textContent='—';
-  }
-
-  let mode='Default';
-  if(tsOn&&lanOn)mode='Tailscale + LAN';
-  else if(tsOn)mode='Tailscale VPN';
-  else if(lanOn)mode='LAN';
-  $('#activeMode').textContent=mode;
-}
-
-$('#toggleTailscale').addEventListener('change',async function(){
-  if(netSwitching){this.checked=!this.checked;return}
-  netSwitching=true;
-  const enabling=this.checked;
-  await showNetLoading('tailscale',enabling);
-  updateNetworkUI();
-  netSwitching=false;
-  toast(enabling?'Tailscale VPN enabled':'Tailscale VPN disabled');
-});
-
-$('#toggleLAN').addEventListener('change',async function(){
-  if(netSwitching){this.checked=!this.checked;return}
-  netSwitching=true;
-  const enabling=this.checked;
-  await showNetLoading('lan',enabling);
-  updateNetworkUI();
-  netSwitching=false;
-  toast(enabling?'LAN mode enabled':'LAN mode disabled');
-});
-
-/* ═══════════ UPTIME ═══════════ */
-function updateUptime(){
-  const diff=Date.now()-bootTime;
-  const mins=Math.floor(diff/60000);
-  const hrs=Math.floor(mins/60);
-  const m=mins%60;
-  $('#uptimeVal').textContent=hrs>0?`${hrs}h ${m}m`:`${m}m`;
-}
-setInterval(updateUptime,30000);
-updateUptime();
-
-/* ═══════════ CLOCK / REFRESH / NAV SPY / BOOT ═══════════ */
+/* ═══════════ UPTIME / CLOCK / NAV SPY / BOOT ═══════════ */
+function updateUptime(){const diff=Date.now()-bootTime,mins=Math.floor(diff/60000),hrs=Math.floor(mins/60),m=mins%60;$('#uptimeVal').textContent=hrs>0?`${hrs}h ${m}m`:`${m}m`}
+setInterval(updateUptime,30000);updateUptime();
 function stampUpdated(){const now=new Date(),t=now.toLocaleString('en-US',{month:'short',day:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});$('#lastUpdated').textContent=t;$('#footStamp').textContent=t}
 $('#btnRefresh').addEventListener('click',()=>{fetchLiveWeather();pollRecords();stampUpdated();toast('Dashboard refreshed')});
 function tickClock(){$('#clock').textContent=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:false})}
+(function initNavSpy(){const links=Array.from(document.querySelectorAll('[data-nav="dashboard"]'));const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);if(!('IntersectionObserver'in window)||!targets.length)return;const spy=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;if(settingsSection.classList.contains('visible')||alertsSection.classList.contains('visible'))return;const id='#'+entry.target.id;links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id))})},{rootMargin:'-18% 0px -68% 0px',threshold:0});targets.forEach(t=>spy.observe(t))})();
 
-(function initNavSpy(){
-  const links=Array.from(document.querySelectorAll('[data-nav="dashboard"]'));
-  const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if(!('IntersectionObserver'in window)||!targets.length)return;
-  const spy=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(!entry.isIntersecting)return;
-      if(settingsSection.classList.contains('visible'))return;
-      const id='#'+entry.target.id;
-      links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id));
-    });
-  },{rootMargin:'-18% 0px -68% 0px',threshold:0});
-  targets.forEach(t=>spy.observe(t));
-})();
-
-fetchLiveWeather();pollRecords();stampUpdated();tickClock();
-setInterval(tickClock,30000);setInterval(fetchLiveWeather,600000);setInterval(pollRecords,10000);
+fetchLiveWeather();pollRecords();stampUpdated();tickClock();loadFoggingAlerts();
+setInterval(tickClock,30000);setInterval(fetchLiveWeather,600000);setInterval(pollRecords,10000);setInterval(loadFoggingAlerts,15000);
 </script>
 </body>
 </html>
