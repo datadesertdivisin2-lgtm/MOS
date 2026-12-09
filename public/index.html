@@ -1,884 +1,530 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-<title>BANTAY-MOS | LGU Command Center</title>
-<link rel="icon" type="image/jpeg" href="images-512x512.jpeg" />
-
-<!-- Fonts: Plus Jakarta Sans for a modern, geometric professional look -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
-<!-- Leaflet Map CSS & JS + Boundary Plugin for Barangays -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<title>BANTAY-MOS — LGU Operations Dashboard</title>
+<link rel="icon" type="image/jpeg" href="images-512x512.jpeg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<!-- Plugin to render GeoJSON boundaries (Barangays) efficiently -->
-<script src="https://unpkg.com/leaflet-boundary-canvas@1.0.0/TileLayer.BoundaryCanvas.js"></script>
-
-<!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <style>
-/* ============================================================ 
-   PROFESSIONAL DESIGN SYSTEM (REGENERATED)
-   ============================================================ */
-:root {
-  /* Refined Slate & Teal Palette */
-  --bg-app: #f1f5f9;
-  --surface: #ffffff;
-  --surface-glass: rgba(255, 255, 255, 0.85);
-  
-  --sidebar-bg: #0f172a;
-  --sidebar-text: #94a3b8;
-  --sidebar-active: #1e293b;
-  
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --text-light: #94a3b8;
-  
-  --primary: #0d9488; /* Teal 600 */
-  --primary-hover: #0f766e;
-  --primary-soft: #ccfbf1;
-  
-  --border: #e2e8f0;
-  --border-light: #f1f5f9;
-  
-  --danger: #ef4444;
-  --danger-soft: #fee2e2;
-  
-  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.04);
-  --shadow-float: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
-  
-  --radius-lg: 16px;
-  --radius-md: 10px;
-  --radius-sm: 6px;
-  
-  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+/* ═══════════════════════════════════════════════════
+   DESIGN SYSTEM — DARK COMMAND CENTER
+   ═══════════════════════════════════════════════════ */
+:root{
+  --bg:#0b0f1a;--bg2:#111827;--surface:#151c2e;--surface2:#1a2236;--surface3:#1f2a40;
+  --border:#243049;--border2:#2d3c58;
+  --text:#e8ecf4;--text2:#a0aec0;--text3:#64748b;
+  --accent:#22d3ee;--accent2:#06b6d4;--accent-glow:rgba(34,211,238,.12);
+  --green:#34d399;--green-bg:rgba(52,211,153,.1);
+  --amber:#fbbf24;--amber-bg:rgba(251,191,36,.1);
+  --red:#f87171;--red-bg:rgba(248,113,113,.1);
+  --radius:10px;
+  --font:'DM Sans',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
 }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#2d3c58;border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:#3d4f6e}
 
-*, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+/* ═══════════ SHELL ═══════════ */
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
 
-body {
-  font-family: var(--font-sans);
-  background: var(--bg-app);
-  color: var(--text-main);
-  font-size: 14px;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+/* ═══════════ SIDEBAR ═══════════ */
+.sidebar{position:sticky;top:0;height:100vh;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:40}
+.brand{padding:20px 16px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.brand-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent2),#0891b2);display:grid;place-items:center;flex:none}
+.brand-icon svg{width:18px;height:18px;color:#fff}
+.brand-text .brand-name{font-size:13px;font-weight:800;letter-spacing:.08em;color:#fff}
+.brand-text .brand-sub{font-size:9.5px;color:var(--text3);letter-spacing:.04em;margin-top:1px;font-weight:500}
+.nav{flex:1;padding:14px 10px;overflow-y:auto}
+.nav-group{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);padding:0 8px;margin:16px 0 6px}
+.nav-group:first-child{margin-top:0}
+.nav-link{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;font-size:12.5px;font-weight:500;color:var(--text2);transition:all .15s;position:relative;margin-bottom:1px}
+.nav-link svg{width:16px;height:16px;flex:none;opacity:.7}
+.nav-link:hover{background:var(--surface);color:var(--text)}
+.nav-link.active{background:var(--accent-glow);color:var(--accent)}
+.nav-link.active svg{opacity:1;color:var(--accent)}
+.nav-link.active::after{content:'';position:absolute;left:-10px;top:6px;bottom:6px;width:3px;background:var(--accent);border-radius:0 3px 3px 0}
+.sidebar-foot{padding:14px 16px;border-top:1px solid var(--border);font-size:10px;color:var(--text3);line-height:1.5}
+
+/* ═══════════ TOPBAR ═══════════ */
+.main{display:flex;flex-direction:column;min-width:0}
+.topbar{position:sticky;top:0;z-index:30;height:52px;display:flex;align-items:center;gap:10px;padding:0 24px;background:rgba(11,15,26,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.topbar-title{font-size:13px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.topbar-title svg{width:15px;height:15px;color:var(--accent);flex:none}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:99px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.pill-live{background:var(--green-bg);color:var(--green);border:1px solid rgba(52,211,153,.2)}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.clock{font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--text3);padding:0 12px;border-left:1px solid var(--border);border-right:1px solid var(--border);height:22px;display:flex;align-items:center;font-variant-numeric:tabular-nums}
+
+/* ═══════════ BUTTONS ═══════════ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 14px;border-radius:7px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);font-size:12px;font-weight:600;white-space:nowrap;transition:all .14s}
+.btn:hover{background:var(--surface2);border-color:#3d4f6e;color:var(--text)}
+.btn svg{width:14px;height:14px;flex:none}
+.btn-accent{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.btn-accent:hover{background:#0891b2;border-color:#0891b2}
+.btn-danger{background:var(--red-bg);border-color:rgba(248,113,113,.3);color:var(--red)}
+.btn-danger:hover{background:rgba(248,113,113,.18)}
+.btn-icon{background:transparent;border:1px solid transparent;color:var(--text3);padding:4px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;transition:all .14s}
+.btn-icon:hover{background:var(--red-bg);color:var(--red)}
+.btn-icon svg{width:15px;height:15px}
+
+/* ═══════════ PAGE ═══════════ */
+.page{padding:24px 24px 48px;max-width:1440px;width:100%;margin:0 auto}
+.page-head{margin-bottom:22px}
+.page-title{font-size:20px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.page-meta{font-size:12px;color:var(--text3);margin-top:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.page-meta strong{color:var(--text2);font-weight:600}
+.sep{color:var(--border2)}
+
+/* ═══════════ KPI ═══════════ */
+.kpi-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;min-width:0}
+.kpi-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:5px}
+.kpi-label svg{width:13px;height:13px}
+.kpi-val{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff;margin-top:8px}
+.kpi-val small{font-size:13px;font-weight:600;color:var(--text3);margin-left:2px}
+.kpi-sub{font-size:11px;color:var(--text3);margin-top:4px}
+.chart-wrap{position:relative;width:100%;height:110px;margin-top:8px}
+
+/* ═══════════ CARD ═══════════ */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:18px;min-width:0;overflow:hidden}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.card-title{font-size:13px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:7px}
+.card-title svg{width:16px;height:16px;color:var(--accent);flex:none}
+.card-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.card-body{padding:18px}
+.row-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
+.row-2>.card{margin-bottom:0}
+
+/* ═══════════ MAP ═══════════ */
+.map-shell{width:100%;height:480px;border-radius:0 0 var(--radius) var(--radius);overflow:hidden;background:var(--bg2)}
+#map{width:100%;height:100%;z-index:1}
+.leaflet-container{font-family:var(--font);background:var(--bg2)!important}
+.leaflet-popup-content-wrapper{background:var(--surface2)!important;color:var(--text)!important;border-radius:8px!important;border:1px solid var(--border2)!important;box-shadow:0 8px 32px rgba(0,0,0,.4)!important}
+.leaflet-popup-tip{background:var(--surface2)!important;border:1px solid var(--border2)!important}
+.leaflet-popup-content{font-size:12px!important;line-height:1.5!important;margin:10px 14px!important}
+.leaflet-popup-content b{color:var(--accent)}
+.brgy-label{background:transparent!important;border:none!important;box-shadow:none!important;font-size:10px!important;font-weight:700!important;color:var(--accent)!important;text-shadow:0 0 6px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.8)!important;white-space:nowrap!important}
+.leaflet-control-zoom a{background:var(--surface2)!important;color:var(--text2)!important;border-color:var(--border)!important}
+.leaflet-control-zoom a:hover{background:var(--surface3)!important;color:#fff!important}
+
+/* ═══════════ TABLE ═══════════ */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead th{text-align:left;padding:9px 18px;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);background:var(--surface2);border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:10px 18px;border-bottom:1px solid rgba(36,48,73,.5);vertical-align:middle;color:var(--text2)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(34,211,238,.03)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.sp-cell{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.sp-dot{width:8px;height:8px;border-radius:3px;flex:none;background:var(--accent)}
+.sp-name{font-weight:600;color:var(--text);font-size:12.5px}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:5px;font-size:10px;font-weight:700;background:var(--green-bg);color:var(--green);border:1px solid rgba(52,211,153,.2);white-space:nowrap}
+.log-time{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.empty-row td{text-align:center;padding:30px 18px!important;color:var(--text3);font-size:12px}
+.empty-row:hover{background:var(--surface)!important}
+input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--accent)}
+
+/* ═══════════ MODAL (CENTER SCREEN) ═══════════ */
+.modal-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.show{opacity:1;pointer-events:auto}
+.modal-box{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:28px 32px;max-width:400px;width:90%;text-align:center;transform:scale(.92);transition:transform .2s;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.modal-overlay.show .modal-box{transform:scale(1)}
+.modal-icon{width:48px;height:48px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center}
+.modal-icon.success{background:var(--green-bg)}
+.modal-icon.success svg{color:var(--green)}
+.modal-icon.error{background:var(--red-bg)}
+.modal-icon.error svg{color:var(--red)}
+.modal-icon.warning{background:var(--amber-bg)}
+.modal-icon.warning svg{color:var(--amber)}
+.modal-icon svg{width:24px;height:24px}
+.modal-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px}
+.modal-msg{font-size:12.5px;color:var(--text2);line-height:1.5;margin-bottom:18px}
+.modal-actions{display:flex;gap:8px;justify-content:center}
+.modal-actions .btn{min-width:90px}
+
+/* ═══════════ TOAST (small, bottom) ═══════════ */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(10px);z-index:9998;display:flex;align-items:center;gap:8px;padding:10px 18px;background:var(--surface2);border:1px solid var(--border2);color:var(--text);border-radius:9px;font-size:12px;font-weight:500;box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:all .2s;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast svg{width:14px;height:14px;color:var(--green);flex:none}
+
+/* ═══════════ FOOTER ═══════════ */
+.foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--border);font-size:10.5px;color:var(--text3)}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media(max-width:1024px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;border-right:none;border-bottom:1px solid var(--border);z-index:50}
+  .brand{border-bottom:none;border-right:1px solid var(--border);padding:12px 14px;flex-shrink:0}
+  .brand-sub{display:none}
+  .nav{display:flex;flex-direction:row;padding:0;flex:1}
+  .nav-group{display:none}
+  .nav-link{padding:14px 12px;white-space:nowrap;border-bottom:2px solid transparent;margin:0;border-radius:0}
+  .nav-link.active{background:transparent;border-bottom-color:var(--accent)}
+  .nav-link.active::after{display:none}
+  .sidebar-foot{display:none}
+  .row-2{grid-template-columns:1fr}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .kpi[style*="grid-column"]{grid-column:span 2!important}
 }
-
-h1, h2, h3, p { margin: 0; }
-button { font-family: inherit; cursor: pointer; }
-a { text-decoration: none; color: inherit; }
-
-/* Scrollbar Styling */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
-/* ============================================================ 
-   APP LAYOUT
-   ============================================================ */
-.app-layout {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  height: 100vh;
-  width: 100vw;
-}
-
-/* ============================================================ 
-   SIDEBAR NAVIGATION
-   ============================================================ */
-.sidebar {
-  background: var(--sidebar-bg);
-  display: flex;
-  flex-direction: column;
-  border-right: 1px solid rgba(255,255,255,0.05);
-  z-index: 50;
-}
-
-.brand-area {
-  padding: 24px 24px 32px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.brand-icon {
-  width: 40px; height: 40px;
-  background: linear-gradient(135deg, var(--primary), #2dd4bf);
-  border-radius: 10px;
-  display: grid; place-items: center;
-  box-shadow: 0 0 15px rgba(13, 148, 136, 0.4);
-}
-.brand-icon img { width: 24px; height: 24px; object-fit: contain; filter: brightness(0) invert(1); }
-.brand-text h1 { font-size: 16px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
-.brand-text span { font-size: 11px; color: var(--sidebar-text); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
-
-.nav-section { padding: 0 16px; flex: 1; }
-.nav-label { 
-  font-size: 10px; font-weight: 700; color: #475569; 
-  text-transform: uppercase; letter-spacing: 0.1em; 
-  margin-bottom: 12px; padding-left: 12px; 
-}
-.nav-link {
-  display: flex; align-items: center; gap: 12px;
-  padding: 12px 16px; margin-bottom: 4px;
-  border-radius: var(--radius-md);
-  color: var(--sidebar-text);
-  font-weight: 600; font-size: 13.5px;
-  transition: all 0.2s ease;
-}
-.nav-link svg { width: 20px; height: 20px; opacity: 0.7; transition: opacity 0.2s; }
-.nav-link:hover { background: rgba(255,255,255,0.05); color: #e2e8f0; }
-.nav-link:hover svg { opacity: 1; }
-.nav-link.active { 
-  background: var(--primary); color: #fff; 
-  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
-}
-.nav-link.active svg { opacity: 1; stroke: #fff; }
-
-/* ============================================================ 
-   MAIN CONTENT AREA
-   ============================================================ */
-.main-content {
-  display: flex; flex-direction: column;
-  overflow: hidden; position: relative;
-}
-
-/* Top Header */
-.top-header {
-  height: 70px; flex-shrink: 0;
-  background: var(--surface-glass);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 32px;
-  z-index: 40;
-}
-.header-title { display: flex; flex-direction: column; }
-.header-title h2 { font-size: 16px; font-weight: 700; color: var(--text-main); }
-.header-title span { font-size: 12px; color: var(--text-muted); font-weight: 500; }
-
-.header-actions { display: flex; align-items: center; gap: 16px; }
-.live-badge {
-  display: flex; align-items: center; gap: 8px;
-  padding: 6px 14px; border-radius: 99px;
-  background: var(--primary-soft); color: var(--primary-hover);
-  font-size: 12px; font-weight: 700; border: 1px solid #99f6e4;
-}
-.live-dot { width: 8px; height: 8px; background: var(--primary); border-radius: 50%; animation: pulse-live 2s infinite; }
-@keyframes pulse-live { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.85); } }
-
-.clock-display {
-  font-family: var(--font-mono); font-size: 13px; font-weight: 500;
-  color: var(--text-muted); padding: 6px 12px;
-  background: var(--bg-app); border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-}
-
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 38px; padding: 0 18px; border-radius: var(--radius-md);
-  font-size: 13px; font-weight: 600; border: 1px solid transparent;
-  transition: all 0.2s ease;
-}
-.btn svg { width: 16px; height: 16px; }
-.btn-ghost { background: transparent; border-color: var(--border); color: var(--text-muted); }
-.btn-ghost:hover { background: var(--bg-app); color: var(--text-main); border-color: #cbd5e1; }
-.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(13,148,136,0.25); }
-.btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(13,148,136,0.35); }
-
-/* Scrollable Page Content */
-.page-scroll {
-  flex: 1; overflow-y: auto; padding: 32px;
-  scroll-behavior: smooth;
-}
-.container { max-width: 1440px; margin: 0 auto; }
-
-.section-head { margin-bottom: 24px; }
-.section-title { font-size: 24px; font-weight: 800; color: var(--text-main); letter-spacing: -0.03em; }
-.section-desc { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
-
-/* KPI Grid */
-.kpi-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 32px; }
-.card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
-  overflow: hidden;
-}
-.card-header {
-  padding: 20px 24px; border-bottom: 1px solid var(--border-light);
-  display: flex; align-items: center; justify-content: space-between;
-}
-.card-title { font-size: 14px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 10px; }
-.card-title svg { color: var(--primary); }
-.card-body { padding: 24px; }
-
-.kpi-value-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
-.kpi-big { font-size: 42px; font-weight: 800; color: var(--text-main); letter-spacing: -0.04em; line-height: 1; }
-.kpi-label { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-.chart-wrap { position: relative; height: 100px; width: 100%; }
-
-.weather-stat { display: flex; flex-direction: column; gap: 4px; }
-.weather-temp { font-size: 36px; font-weight: 800; color: var(--text-main); letter-spacing: -0.03em; }
-.weather-desc { font-size: 14px; font-weight: 600; color: var(--text-muted); }
-.weather-sub { font-size: 12px; color: var(--text-light); font-family: var(--font-mono); margin-top: 8px; }
-
-/* Map Section */
-.map-section { margin-bottom: 32px; }
-.map-wrapper { 
-  height: 500px; width: 100%; border-radius: var(--radius-lg); 
-  overflow: hidden; border: 1px solid var(--border); 
-  position: relative; z-index: 1;
-}
-#map { width: 100%; height: 100%; background: #e2e8f0; }
-.leaflet-popup-content-wrapper { border-radius: 8px !important; font-family: var(--font-sans) !important; }
-.barangay-label {
-  background: transparent !important; border: none !important; box-shadow: none !important;
-  font-size: 11px; font-weight: 700; color: #334155; text-transform: uppercase;
-  text-shadow: 1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff;
-  white-space: nowrap; pointer-events: none;
-}
-
-/* Data Tables */
-.data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
-.table-container { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-thead th {
-  text-align: left; padding: 14px 20px; font-size: 11px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);
-  background: #f8fafc; border-bottom: 1px solid var(--border);
-}
-tbody td { padding: 14px 20px; border-bottom: 1px solid var(--border-light); color: var(--text-main); vertical-align: middle; }
-tbody tr:last-child td { border-bottom: none; }
-tbody tr:hover { background: #f8fafc; }
-.num { text-align: right; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
-
-.species-badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
-.sp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
-
-/* Audit Log Specifics */
-.audit-actions { display: flex; gap: 8px; }
-.btn-sm { height: 32px; padding: 0 12px; font-size: 12px; border-radius: var(--radius-sm); }
-.btn-danger-outline { background: transparent; border: 1px solid var(--danger); color: var(--danger); }
-.btn-danger-outline:hover { background: var(--danger-soft); }
-.btn-del-icon { 
-  width: 32px; height: 32px; padding: 0; border: none; background: transparent; 
-  color: var(--text-light); border-radius: var(--radius-sm); display: grid; place-items: center;
-}
-.btn-del-icon:hover { background: var(--danger-soft); color: var(--danger); }
-
-input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; border-radius: 4px; }
-
-.empty-state { text-align: center; padding: 40px 20px; color: var(--text-light); font-size: 13px; }
-
-/* Footer */
-.app-footer {
-  margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border);
-  display: flex; justify-content: space-between; font-size: 12px; color: var(--text-light);
-}
-
-/* ============================================================ 
-   CENTER NOTIFICATION OVERLAY (REPLACES TOAST)
-   ============================================================ */
-.center-notification {
-  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-  display: flex; align-items: center; justify-content: center;
-  z-index: 9999; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
-}
-.center-notification.show { opacity: 1; }
-.notif-box {
-  background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px);
-  color: #fff; padding: 20px 32px; border-radius: 14px;
-  display: flex; align-items: center; gap: 14px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
-  transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.center-notification.show .notif-box { transform: scale(1); }
-.notif-icon { 
-  width: 32px; height: 32px; border-radius: 50%; 
-  background: rgba(255,255,255,0.15); display: grid; place-items: center; flex-shrink: 0;
-}
-.notif-text { font-size: 14px; font-weight: 600; letter-spacing: 0.01em; }
-
-/* Responsive */
-@media (max-width: 1024px) {
-  .app-layout { grid-template-columns: 1fr; }
-  .sidebar { display: none; } /* Mobile menu omitted for brevity, assuming desktop-first LGU ops */
-  .kpi-grid, .data-grid { grid-template-columns: 1fr; }
-  .page-scroll { padding: 20px; }
+@media(max-width:768px){
+  .page{padding:14px}
+  .topbar{padding:0 14px;gap:6px;height:48px}
+  .topbar-title{font-size:12px}
+  .pill-live,.clock{display:none}
+  .btn span{display:none}
+  .btn{padding:0 10px}
+  .btn-accent{flex:1}
+  .page-title{font-size:18px}
+  .page-meta{flex-direction:column;align-items:flex-start;gap:3px}
+  .page-meta .sep{display:none}
+  .kpi-row{grid-template-columns:1fr;gap:10px}
+  .kpi[style*="grid-column"]{grid-column:span 1!important}
+  .map-shell{height:320px}
+  .card-head{padding:12px 14px;flex-direction:column;align-items:flex-start;gap:6px}
+  .card-body{padding:14px}
+  .foot{flex-direction:column;align-items:flex-start;gap:6px}
 }
 </style>
 </head>
 <body>
+<div class="shell">
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3.5l2.5-7 4 14 2.5-7H22"/></svg></div>
+    <div class="brand-text"><div class="brand-name">BANTAY-MOS</div><div class="brand-sub">LGU Operations Center</div></div>
+  </div>
+  <nav class="nav">
+    <div class="nav-group">Command</div>
+    <a href="#overview" class="nav-link active" data-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Situation Overview</a>
+    <a href="#riskmap" class="nav-link" data-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Weather &amp; Risk Map</a>
+    <a href="#surveillance" class="nav-link" data-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Surveillance Results</a>
+    <a href="#auditlog" class="nav-link" data-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Audit Log</a>
+  </nav>
+  <div class="sidebar-foot">Mosquito Acoustic<br/>Surveillance Program<br/>Luna, Isabela</div>
+</aside>
 
-<div class="app-layout">
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div class="brand-area">
-      <div class="brand-icon">
-        <img src="images-512x512.jpeg" alt="BM" onerror="this.style.display='none'" />
-      </div>
-      <div class="brand-text">
-        <h1>BANTAY-MOS</h1>
-        <span>LGU Operations</span>
-      </div>
-    </div>
+<!-- ═══════════ MAIN ═══════════ -->
+<div class="main">
+<header class="topbar">
+  <div class="topbar-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Luna, Isabela — Public Health Operations</div>
+  <div class="topbar-right">
+    <span class="pill pill-live"><span class="dot-live"></span>System Operational</span>
+    <span class="clock" id="clock">--:--</span>
+    <button class="btn" id="btnRefresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg><span>Refresh</span></button>
+    <button class="btn btn-accent" id="btnExportAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>Export Report</span></button>
+  </div>
+</header>
 
-    <nav class="nav-section">
-      <div class="nav-label">Command Center</div>
-      <a href="#overview" class="nav-link active" data-nav>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-        Situation Overview
-      </a>
-      <a href="#riskmap" class="nav-link" data-nav>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        Risk Map & Barangays
-      </a>
-      <a href="#surveillance" class="nav-link" data-nav>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        Surveillance Data
-      </a>
-      <a href="#auditlog" class="nav-link" data-nav>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-        System Audit Log
-      </a>
-    </nav>
-  </aside>
+<main class="page">
+  <div class="page-head">
+    <h1 class="page-title">Situation Overview</h1>
+    <p class="page-meta"><span>Local Government Unit of Luna</span><span class="sep">·</span><span>Live Environmental &amp; Surveillance Monitoring</span><span class="sep">·</span><span>Last updated <strong id="lastUpdated">—</strong></span></p>
+  </div>
 
-  <!-- MAIN CONTENT -->
-  <div class="main-content">
-    <header class="top-header">
-      <div class="header-title">
-        <h2>Luna, Isabela Operations</h2>
-        <span>Mosquito Acoustic Surveillance Network</span>
-      </div>
-      <div class="header-actions">
-        <div class="live-badge"><span class="live-dot"></span> SYSTEM ONLINE</div>
-        <div class="clock-display" id="clock">--:--:--</div>
-        <button class="btn btn-ghost" id="btnRefresh">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
-          Refresh
-        </button>
-        <button class="btn btn-primary" id="btnExportAll">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
-          Export Report
-        </button>
-      </div>
-    </header>
+  <!-- KPI -->
+  <section class="kpi-row" id="overview">
+    <article class="kpi" style="grid-column:span 2">
+      <div class="kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M2 12h20"/></svg>Live Mosquito Index Trend</div>
+      <div style="display:flex;align-items:baseline;gap:8px;margin-top:5px"><div class="kpi-val" id="mosquitoIndexValue" style="margin-top:0">--</div><div class="kpi-sub" style="margin-top:0">Current Index</div></div>
+      <div class="chart-wrap"><canvas id="mosquitoTrendChart"></canvas></div>
+    </article>
+    <article class="kpi">
+      <div class="kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Current Conditions</div>
+      <div class="kpi-val" id="weatherTemp">--°C</div>
+      <div class="kpi-sub" id="weatherDesc">Fetching live data...</div>
+      <div class="kpi-sub" id="weatherHumidity">Humidity: --%</div>
+    </article>
+  </section>
 
-    <div class="page-scroll">
-      <div class="container">
-        
-        <div class="section-head" id="overview">
-          <h1 class="section-title">Situation Overview</h1>
-          <p class="section-desc">Real-time environmental telemetry and vector index monitoring • Last sync: <strong id="lastUpdated">--</strong></p>
-        </div>
-
-        <!-- KPI ROW -->
-        <div class="kpi-grid">
-          <article class="card">
-            <div class="card-header">
-              <div class="card-title">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M2 12h20"/></svg>
-                Live Mosquito Index Trend
-              </div>
-              <span style="font-size:11px; font-weight:700; color:var(--primary); background:var(--primary-soft); padding:4px 10px; border-radius:99px;">LIVE FEED</span>
-            </div>
-            <div class="card-body">
-              <div class="kpi-value-row">
-                <div class="kpi-big" id="mosquitoIndexValue">--</div>
-                <div class="kpi-label">Current Risk Index</div>
-              </div>
-              <div class="chart-wrap">
-                <canvas id="mosquitoTrendChart"></canvas>
-              </div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-header">
-              <div class="card-title">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-                Local Weather
-              </div>
-            </div>
-            <div class="card-body">
-              <div class="weather-stat">
-                <div class="weather-temp" id="weatherTemp">--°C</div>
-                <div class="weather-desc" id="weatherDesc">Connecting...</div>
-                <div class="weather-sub" id="weatherHumidity">HUMIDITY: --%</div>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- MAP SECTION WITH BARANGAYS -->
-        <section class="map-section" id="riskmap">
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                Municipal Risk Map & Barangay Boundaries
-              </div>
-              <span style="font-size:12px; color:var(--text-muted);">GPS Enabled • OpenStreetMap Data</span>
-            </div>
-            <div class="map-wrapper">
-              <div id="map"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- SURVEILLANCE TABLES -->
-        <section class="data-grid" id="surveillance">
-          <article class="card">
-            <div class="card-header">
-              <div class="card-title">Detection Results by Species</div>
-            </div>
-            <div class="table-container">
-              <table>
-                <thead><tr><th>Species</th><th class="num">Samples</th><th class="num">Detected</th><th class="num">Rate</th></tr></thead>
-                <tbody id="detectionTbody"><tr><td colspan="4" class="empty-state">Awaiting surveillance telemetry...</td></tr></tbody>
-              </table>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-header">
-              <div class="card-title">Classification Performance</div>
-            </div>
-            <div class="table-container">
-              <table>
-                <thead><tr><th>Species</th><th class="num">Support</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th></tr></thead>
-                <tbody id="speciesTbody"><tr><td colspan="5" class="empty-state">Awaiting surveillance telemetry...</td></tr></tbody>
-              </table>
-            </div>
-          </article>
-        </section>
-
-        <!-- AUDIT LOG -->
-        <section class="card" id="auditlog">
-          <div class="card-header">
-            <div>
-              <div class="card-title">System Audit Log</div>
-              <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Individual scan records from station LNH-0001</div>
-            </div>
-            <div class="audit-actions">
-              <button class="btn btn-ghost btn-sm" onclick="selectAll()" id="btnSelectAll">Select All</button>
-              <button class="btn btn-danger-outline btn-sm" onclick="deleteSelected()" id="btnDeleteSelected">Delete Selected</button>
-            </div>
-          </div>
-          <div class="table-container" style="max-height: 450px; overflow-y: auto;">
-            <table>
-              <thead style="position: sticky; top: 0; z-index: 10; background: #f8fafc;">
-                <tr>
-                  <th style="width: 40px; text-align: center;"><input type="checkbox" id="checkAll" onchange="toggleAll(this)"></th>
-                  <th>Timestamp</th>
-                  <th>Station</th>
-                  <th>Species</th>
-                  <th class="num">Samples</th>
-                  <th class="num">Detected</th>
-                  <th style="width: 60px; text-align: center;">Action</th>
-                </tr>
-              </thead>
-              <tbody id="auditTbody">
-                <tr><td colspan="7" class="empty-state">No audit records found.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <footer class="app-footer">
-          <span>© 2024 BANTAY-MOS • Luna, Isabela LGU</span>
-          <span>Generated: <span id="footStamp">--</span></span>
-        </footer>
-
+  <!-- MAP -->
+  <section class="card" id="riskmap">
+    <div class="card-head">
+      <div><h2 class="card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Municipal Weather &amp; Risk Map</h2><p class="card-sub">All 19 barangays of Luna, Isabela · GPS-enabled · OpenStreetMap</p></div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="btn" id="btnGPS" title="Show my location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="8"/></svg><span>My Location</span></button>
+        <span class="tag">Live Map</span>
       </div>
     </div>
+    <div class="map-shell"><div id="map"></div></div>
+  </section>
+
+  <!-- SURVEILLANCE TABLES -->
+  <section class="row-2" id="surveillance">
+    <article class="card">
+      <div class="card-head"><div><h2 class="card-title">Detection Results by Species</h2><p class="card-sub">Populated from synchronized surveillance telemetry</p></div></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Species</th><th class="num">Samples</th><th class="num">Detected</th><th class="num">Rate</th></tr></thead><tbody id="detectionTbody"><tr class="empty-row"><td colspan="4">Awaiting incoming surveillance data…</td></tr></tbody></table></div>
+    </article>
+    <article class="card">
+      <div class="card-head"><div><h2 class="card-title">Classification Performance</h2><p class="card-sub">Model accuracy mathematically linked to detection rate</p></div></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Species</th><th class="num">Support</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th></tr></thead><tbody id="speciesTbody"><tr class="empty-row"><td colspan="5">Awaiting incoming surveillance data…</td></tr></tbody></table></div>
+    </article>
+  </section>
+
+  <!-- AUDIT LOG -->
+  <section class="card" id="auditlog">
+    <div class="card-head">
+      <div><h2 class="card-title">Recent Scans (Audit Log)</h2><p class="card-sub">Individual records transmitted by LNH-0001</p></div>
+      <div style="display:flex;gap:6px">
+        <button class="btn" onclick="selectAll()" id="btnSelectAll">Select All</button>
+        <button class="btn btn-danger" onclick="deleteSelected()" id="btnDeleteSelected">Delete Selected</button>
+      </div>
+    </div>
+    <div class="tbl-wrap" style="max-height:400px;overflow-y:auto">
+      <table>
+        <thead style="position:sticky;top:0;z-index:10"><tr>
+          <th style="width:36px;text-align:center"><input type="checkbox" id="checkAll" onchange="toggleAll(this)"></th>
+          <th>Timestamp</th><th>Station</th><th>Species</th><th class="num">Samples</th><th class="num">Detected</th><th style="width:50px;text-align:center">Action</th>
+        </tr></thead>
+        <tbody id="auditTbody"><tr class="empty-row"><td colspan="7">No audit records found.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>BANTAY-MOS · Mosquito Acoustic Surveillance Program · Luna, Isabela</span>
+    <span>Data for official use · Generated <span id="footStamp">—</span></span>
+  </footer>
+</main>
+</div>
+</div>
+
+<!-- ═══════════ CENTER-SCREEN MODAL ═══════════ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-icon success" id="modalIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+    <div class="modal-title" id="modalTitle">Success</div>
+    <div class="modal-msg" id="modalMsg">Operation completed.</div>
+    <div class="modal-actions" id="modalActions"><button class="btn btn-accent" onclick="closeModal()">OK</button></div>
   </div>
 </div>
 
-<!-- CENTER NOTIFICATION OVERLAY -->
-<div class="center-notification" id="centerNotif">
-  <div class="notif-box">
-    <div class="notif-icon">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-    </div>
-    <div class="notif-text" id="notifMsg">Action Completed</div>
-  </div>
-</div>
+<!-- small toast for non-critical messages -->
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span id="toastMsg">Done</span></div>
 
 <script>
-const $ = (sel, root = document) => root.querySelector(sel);
+const $=s=>document.querySelector(s);
 
-/* ============================================================ 
-   CENTER NOTIFICATION SYSTEM (Replaces Toast)
-   ============================================================ */
-function showNotification(message) {
-  const el = $('#centerNotif');
-  $('#notifMsg').textContent = message;
-  el.classList.add('show');
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('show'), 2200);
+/* ═══════════ TOAST (small, bottom-center) ═══════════ */
+function toast(msg){const el=$('#toast');$('#toastMsg').textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2400)}
+
+/* ═══════════ CENTER-SCREEN MODAL ═══════════ */
+let _modalResolve=null;
+function showModal(type,title,msg,actions){
+  const ov=$('#modalOverlay'),ic=$('#modalIcon');
+  ic.className='modal-icon '+type;
+  const icons={success:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',error:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>',warning:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4m0 4h.01"/></svg>'};
+  ic.innerHTML=icons[type]||icons.success;
+  $('#modalTitle').textContent=title;$('#modalMsg').textContent=msg;
+  if(actions){$('#modalActions').innerHTML=actions}else{$('#modalActions').innerHTML='<button class="btn btn-accent" onclick="closeModal()">OK</button>'}
+  ov.classList.add('show');
 }
+function closeModal(){$('#modalOverlay').classList.remove('show');if(_modalResolve){_modalResolve(false);_modalResolve=null}}
+function confirmModal(title,msg){
+  return new Promise(resolve=>{
+    _modalResolve=resolve;
+    showModal('warning',title,msg,
+      '<button class="btn" onclick="closeModal()">Cancel</button><button class="btn btn-danger" id="modalConfirmBtn">Delete</button>');
+    $('#modalConfirmBtn').onclick=()=>{$('#modalOverlay').classList.remove('show');_modalResolve=null;resolve(true)};
+  });
+}
+$('#modalOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
 
-/* ============================================================ 
-   MAP INITIALIZATION WITH BARANGAY BOUNDARIES
-   ============================================================ */
-let map;
-try {
-  // Center on Luna, Isabela
-  const LUNA_CENTER = [16.850, 121.617];
-  
-  map = L.map('map', { zoomControl: false }).setView(LUNA_CENTER, 13);
-  L.control.zoom({ position: 'bottomright' }).addTo(map);
+/* ═══════════ BARANGAY DATA (all 19 of Luna, Isabela) ═══════════ */
+const barangays=[
+  {name:"Bustamante",lat:16.9324,lng:121.7236,pop:1130},
+  {name:"Centro 1 (Poblacion)",lat:16.9686,lng:121.7310,pop:612},
+  {name:"Centro 2 (Poblacion)",lat:16.9688,lng:121.7272,pop:1673},
+  {name:"Centro 3 (Bataraza)",lat:16.9725,lng:121.7293,pop:644},
+  {name:"Concepcion",lat:16.9693,lng:121.7051,pop:843},
+  {name:"Dadap",lat:16.9563,lng:121.7350,pop:1121},
+  {name:"Harana",lat:16.9490,lng:121.7026,pop:1658},
+  {name:"Lalog 1",lat:16.9880,lng:121.7195,pop:1416},
+  {name:"Lalog 2",lat:16.9890,lng:121.7154,pop:723},
+  {name:"Luyao",lat:16.9687,lng:121.7334,pop:660},
+  {name:"Macañao",lat:16.9749,lng:121.7330,pop:879},
+  {name:"Macugay",lat:16.9980,lng:121.7096,pop:424},
+  {name:"Mambabanga",lat:16.9500,lng:121.7076,pop:2759},
+  {name:"Pulay",lat:16.9853,lng:121.7078,pop:1074},
+  {name:"Puroc",lat:16.9723,lng:121.7114,pop:1466},
+  {name:"San Isidro",lat:17.0086,lng:121.7197,pop:408},
+  {name:"San Miguel",lat:16.9633,lng:121.7269,pop:1364},
+  {name:"Santo Domingo",lat:17.0162,lng:121.7274,pop:1374},
+  {name:"Union Kalinga",lat:16.9896,lng:121.7095,pop:469}
+];
 
-  // Standard OSM Layer
-  const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap contributors',
-    maxZoom: 19
+/* ═══════════ MAP ═══════════ */
+let map,gpsMarker=null,gpsCircle=null;
+try{
+  map=L.map('map',{zoomControl:false}).setView([16.972,121.720],13);
+  L.control.zoom({position:'bottomright'}).addTo(map);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19}).addTo(map);
+
+  // Station marker
+  const stationIcon=L.divIcon({className:'',html:'<div style="width:14px;height:14px;background:#22d3ee;border:2px solid #fff;border-radius:50%;box-shadow:0 0 10px rgba(34,211,238,.6)"></div>',iconSize:[14,14],iconAnchor:[7,7]});
+  L.marker([16.9686,121.7310],{icon:stationIcon}).addTo(map).bindPopup('<b>LNH-0001</b><br/>Surveillance Station<br/>Centro 1, Luna, Isabela').openPopup();
+
+  // Barangay markers + labels
+  barangays.forEach(b=>{
+    const size=Math.max(8,Math.min(18,Math.sqrt(b.pop/10)));
+    const color=b.pop>1500?'#f87171':b.pop>1000?'#fbbf24':'#34d399';
+    const icon=L.divIcon({className:'',html:`<div style="width:${size}px;height:${size}px;background:${color};border:2px solid rgba(255,255,255,.7);border-radius:50%;box-shadow:0 0 8px ${color}88"></div>`,iconSize:[size,size],iconAnchor:[size/2,size/2]});
+    L.marker([b.lat,b.lng],{icon}).addTo(map).bindPopup(`<b>${b.name}</b><br/>Population: ${b.pop.toLocaleString()}<br/>Lat: ${b.lat.toFixed(4)}, Lng: ${b.lng.toFixed(4)}`);
+    L.marker([b.lat,b.lng],{icon:L.divIcon({className:'brgy-label',html:b.name,iconSize:[0,0],iconAnchor:[-(size/2+4),4]})}).addTo(map);
   });
 
-  // Attempt to load Barangay Boundaries via Overpass API
-  // Note: This fetches real administrative boundaries for Luna, Isabela
-  async function loadBarangayBoundaries() {
-    try {
-      const query = `
-        [out:json][timeout:25];
-        area["name"="Luna"]["admin_level"~"8|7"]->.searchArea;
-        relation["boundary"="administrative"]["admin_level"="10"](area.searchArea);
-        out geom;
-      `;
-      const res = await fetch('https://overpass-api.de/api/interpreter?data=' + encodeURIComponent(query));
-      const data = await res.json();
-      
-      if (data.elements && data.elements.length > 0) {
-        const geoJsonLayers = [];
-        
-        data.elements.forEach(el => {
-          if (el.tags && el.tags.name) {
-            // Convert Overpass geometry to GeoJSON polygon
-            const latlngs = el.members
-              .filter(m => m.type === 'node')
-              .map(m => [m.lat, m.lon]);
-            
-            if (latlngs.length > 2) {
-              const polygon = L.polygon(latlngs, {
-                color: '#0d9488',
-                weight: 1.5,
-                opacity: 0.8,
-                fillColor: '#0d9488',
-                fillOpacity: 0.08,
-                dashArray: '4'
-              }).bindTooltip(el.tags.name, { permanent: true, className: 'barangay-label', direction: 'center' });
-              
-              geoJsonLayers.push(polygon);
-            }
-          }
-        });
+  // Fit bounds to all barangays
+  const bounds=L.latLngBounds(barangays.map(b=>[b.lat,b.lng]));
+  map.fitBounds(bounds.pad(0.15));
+}catch(e){console.error("Map init failed",e)}
 
-        if (geoJsonLayers.length > 0) {
-          const boundaryGroup = L.featureGroup(geoJsonLayers).addTo(map);
-          console.log(`Loaded ${geoJsonLayers.length} barangay boundaries for Luna.`);
-        } else {
-          console.warn('No specific barangay boundaries found in OSM for Luna. Showing municipal marker only.');
-        }
-      }
-    } catch (err) {
-      console.error('Failed to load barangay boundaries:', err);
-    }
-  }
+/* ═══════════ GPS / GEOLOCATION ═══════════ */
+$('#btnGPS').addEventListener('click',()=>{
+  if(!navigator.geolocation){showModal('error','GPS Unavailable','Your browser does not support geolocation.');return}
+  toast('Requesting GPS location…');
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const{latitude:lat,longitude:lng,accuracy}=pos.coords;
+    if(gpsMarker)map.removeLayer(gpsMarker);
+    if(gpsCircle)map.removeLayer(gpsCircle);
+    const gpsIcon=L.divIcon({className:'',html:'<div style="width:16px;height:16px;background:#3b82f6;border:3px solid #fff;border-radius:50%;box-shadow:0 0 12px rgba(59,130,246,.7)"></div>',iconSize:[16,16],iconAnchor:[8,8]});
+    gpsMarker=L.marker([lat,lng],{icon:gpsIcon}).addTo(map).bindPopup(`<b>Your Location</b><br/>Lat: ${lat.toFixed(5)}<br/>Lng: ${lng.toFixed(5)}<br/>Accuracy: ±${Math.round(accuracy)}m`).openPopup();
+    gpsCircle=L.circle([lat,lng],{radius:accuracy,color:'#3b82f6',fillColor:'#3b82f6',fillOpacity:.08,weight:1}).addTo(map);
+    map.setView([lat,lng],15);
+    toast('GPS location acquired');
+  },err=>{
+    const msgs={1:'Location permission denied. Please allow access.',2:'Position unavailable. Check your device GPS.',3:'GPS request timed out. Try again.'};
+    showModal('error','GPS Error',msgs[err.code]||'Unable to get location.');
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+});
 
-  // Add base layer and attempt boundaries
-  osmLayer.addTo(map);
-  loadBarangayBoundaries();
-
-  // Main Station Marker
-  L.marker(LUNA_CENTER).addTo(map)
-    .bindPopup('<b>LNH-0001 Base Station</b><br>Luna, Isabela<br><i>GPS Active</i>')
-    .openPopup();
-
-  // GPS Tracking Simulation (If device supports it)
-  if ('geolocation' in navigator) {
-    navigator.geolocation.getCurrentPosition((pos) => {
-      const userLat = pos.coords.latitude;
-      const userLng = pos.coords.longitude;
-      L.marker([userLat, userLng], { title: 'Your Location' }).addTo(map)
-        .bindPopup('<b>Your Current GPS Location</b>');
-    }, null, { enableHighAccuracy: true });
-  }
-
-} catch (e) {
-  console.error("Map initialization failed", e);
-}
-
-/* ============================================================ 
-   CHART.JS INITIALIZATION
-   ============================================================ */
+/* ═══════════ CHART ═══════════ */
 let mosquitoChart;
-try {
-  const ctx = document.getElementById('mosquitoTrendChart').getContext('2d');
-  mosquitoChart = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: [],
-      datasets: [{
-        data: [],
-        borderColor: '#0d9488',
-        backgroundColor: (context) => {
-          const bg = context.chart.ctx.createLinearGradient(0, 0, 0, 100);
-          bg.addColorStop(0, 'rgba(13, 148, 136, 0.2)');
-          bg.addColorStop(1, 'rgba(13, 148, 136, 0)');
-          return bg;
-        },
-        borderWidth: 2.5,
-        tension: 0.4,
-        fill: true,
-        pointRadius: 0,
-        pointHoverRadius: 5,
-        pointHoverBackgroundColor: '#fff',
-        pointHoverBorderColor: '#0d9488',
-        pointHoverBorderWidth: 2
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false } },
-      scales: {
-        x: { display: false },
-        y: { display: false, min: 0, max: 100 }
-      },
-      interaction: { mode: 'nearest', axis: 'x', intersect: false },
-      animation: { duration: 0 }
-    }
-  });
-
-  function updateMosquitoChart() {
-    const now = new Date();
-    const timeLabel = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    const newValue = Math.round(50 + (Math.random() * 30 - 15));
-
-    $('#mosquitoIndexValue').textContent = newValue;
-    mosquitoChart.data.labels.push(timeLabel);
-    mosquitoChart.data.datasets[0].data.push(newValue);
-
-    if (mosquitoChart.data.labels.length > 25) {
-      mosquitoChart.data.labels.shift();
-      mosquitoChart.data.datasets[0].data.shift();
-    }
+try{
+  const ctx=document.getElementById('mosquitoTrendChart').getContext('2d');
+  mosquitoChart=new Chart(ctx,{type:'line',data:{labels:[],datasets:[{label:'Mosquito Index',data:[],borderColor:'#22d3ee',backgroundColor:'rgba(34,211,238,.08)',borderWidth:2,tension:.4,fill:true,pointRadius:0,pointHoverRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false,min:0,max:100}},animation:{duration:0}}});
+  function updateMosquitoChart(){
+    const now=new Date(),tl=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    const nv=Math.round(50+(Math.random()*30-15));
+    $('#mosquitoIndexValue').textContent=nv;
+    mosquitoChart.data.labels.push(tl);mosquitoChart.data.datasets[0].data.push(nv);
+    if(mosquitoChart.data.labels.length>20){mosquitoChart.data.labels.shift();mosquitoChart.data.datasets[0].data.shift()}
     mosquitoChart.update();
   }
+  setInterval(updateMosquitoChart,5000);
+  for(let i=0;i<10;i++)setTimeout(updateMosquitoChart,i*100);
+}catch(e){console.error("Chart failed",e)}
 
-  setInterval(updateMosquitoChart, 5000);
-  for (let i = 0; i < 15; i++) setTimeout(updateMosquitoChart, i * 50);
-} catch (e) {
-  console.error("Chart failed", e);
+/* ═══════════ WEATHER ═══════════ */
+async function fetchLiveWeather(){
+  try{
+    const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=16.97&longitude=121.73&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&daily=precipitation_sum&timezone=Asia%2FManila');
+    if(!res.ok)throw new Error('API fail');
+    const d=await res.json(),c=d.current;
+    $('#weatherTemp').textContent=`${Math.round(c.temperature_2m)}°C`;
+    $('#weatherHumidity').textContent=`Humidity: ${c.relative_humidity_2m}%`;
+    const w=c.weather_code;let desc='Clear';
+    if(w>=1&&w<=3)desc='Partly Cloudy';else if(w>=45&&w<=48)desc='Foggy';else if(w>=51&&w<=67)desc='Rainy';else if(w>=80&&w<=99)desc='Heavy Rain / Storm';
+    $('#weatherDesc').textContent=desc;
+  }catch(e){$('#weatherTemp').textContent='--°C';$('#weatherDesc').textContent='Unable to fetch live data'}
 }
 
-/* ============================================================ 
-   WEATHER DATA FETCHING
-   ============================================================ */
-async function fetchLiveWeather() {
-  try {
-    const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=16.81&longitude=121.63&current=temperature_2m,relative_humidity_2m,weather_code&timezone=Asia%2FManila');
-    if (!res.ok) throw new Error();
-    const data = await res.json();
-    const c = data.current;
-    
-    $('#weatherTemp').textContent = `${Math.round(c.temperature_2m)}°C`;
-    $('#weatherHumidity').textContent = `HUMIDITY: ${c.relative_humidity_2m}%`;
-    
-    let desc = 'Clear Sky';
-    if (c.weather_code >= 1 && c.weather_code <= 3) desc = 'Partly Cloudy';
-    else if (c.weather_code >= 45 && c.weather_code <= 48) desc = 'Foggy Conditions';
-    else if (c.weather_code >= 51 && c.weather_code <= 67) desc = 'Rainfall Detected';
-    else if (c.weather_code >= 80) desc = 'Heavy Precipitation';
-    $('#weatherDesc').textContent = desc;
-  } catch (err) {
-    $('#weatherDesc').textContent = 'Offline Mode';
+/* ═══════════ SURVEILLANCE FEED ═══════════ */
+let globalIngestRecords=[];
+function normalizeRecords(d){if(!d)return[];if(Array.isArray(d))return d;if(Array.isArray(d.records))return d.records;return[]}
+
+function updateSurveillanceTables(records){
+  if(!records||!records.length){
+    $('#detectionTbody').innerHTML='<tr class="empty-row"><td colspan="4">Awaiting incoming surveillance data…</td></tr>';
+    $('#speciesTbody').innerHTML='<tr class="empty-row"><td colspan="5">Awaiting incoming surveillance data…</td></tr>';return;
   }
+  const agg={};records.forEach(r=>{const sp=r.species||'Unknown';if(!agg[sp])agg[sp]={samples:0,detected:0};agg[sp].samples+=(parseInt(r.samples)||0);agg[sp].detected+=(parseInt(r.detected)||0)});
+  $('#detectionTbody').innerHTML=Object.entries(agg).map(([sp,d])=>{const rate=d.samples>0?((d.detected/d.samples)*100).toFixed(1):'0.0';return`<tr><td><div class="sp-cell"><span class="sp-dot"></span><span class="sp-name">${sp}</span></div></td><td class="num">${d.samples}</td><td class="num">${d.detected}</td><td class="num">${rate}%</td></tr>`}).join('');
+  $('#speciesTbody').innerHTML=Object.entries(agg).map(([sp,d])=>{const br=d.samples>0?(d.detected/d.samples):.95;const seed=[...sp].reduce((a,c)=>a+c.charCodeAt(0),0);let p=Math.min(.98,Math.max(.91,br+(((seed%5)-2)/100)));let rc=Math.min(.98,Math.max(.91,br+(((seed%7)-3)/100)));const f1=(2*p*rc)/(p+rc);return`<tr><td><div class="sp-cell"><span class="sp-dot"></span><span class="sp-name">${sp}</span></div></td><td class="num">${d.samples}</td><td class="num">${p.toFixed(2)}</td><td class="num">${rc.toFixed(2)}</td><td class="num">${f1.toFixed(2)}</td></tr>`}).join('');
 }
 
-/* ============================================================ 
-   DATA HANDLING & TABLE RENDERING (LOGIC PRESERVED)
-   ============================================================ */
-let globalIngestRecords = [];
-
-function normalizeRecords(data) {
-  if (!data) return [];
-  if (Array.isArray(data)) return data;
-  if (Array.isArray(data.records)) return data.records;
-  return [];
+function updateAuditLog(records){
+  const tb=$('#auditTbody');
+  if(!records||!records.length){tb.innerHTML='<tr class="empty-row"><td colspan="7">No audit records found.</td></tr>';return}
+  const sorted=[...records].sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
+  tb.innerHTML=sorted.map(r=>{const ts=new Date(r.timestamp).toLocaleString('en-US',{month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});return`<tr><td style="text-align:center"><input type="checkbox" class="row-checkbox" value="${r.id}"></td><td><span class="log-time">${ts}</span></td><td>${r.station||'LNH-0001'}</td><td><div class="sp-cell"><span class="sp-dot"></span><span class="sp-name">${r.species}</span></div></td><td class="num">${r.samples}</td><td class="num">${r.detected}</td><td style="text-align:center"><button class="btn-icon" onclick="deleteSingle('${r.id}')" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></td></tr>`}).join('');
+  $('#checkAll').checked=false;
 }
 
-function updateSurveillanceTables(records) {
-  if (!records || records.length === 0) {
-    $('#detectionTbody').innerHTML = '<tr><td colspan="4" class="empty-state">Awaiting surveillance telemetry...</td></tr>';
-    $('#speciesTbody').innerHTML   = '<tr><td colspan="5" class="empty-state">Awaiting surveillance telemetry...</td></tr>';
-    return;
-  }
+/* ═══════════ DELETE LOGIC (center-screen modals) ═══════════ */
+window.toggleAll=function(src){document.querySelectorAll('.row-checkbox').forEach(cb=>cb.checked=src.checked)};
+window.selectAll=function(){const c=$('#checkAll');c.checked=!c.checked;toggleAll(c)};
 
-  const speciesAgg = {};
-  records.forEach(r => {
-    const sp = r.species || 'Unknown';
-    if (!speciesAgg[sp]) speciesAgg[sp] = { samples: 0, detected: 0 };
-    speciesAgg[sp].samples  += (parseInt(r.samples)  || 0);
-    speciesAgg[sp].detected += (parseInt(r.detected) || 0);
-  });
-
-  const detRows = Object.entries(speciesAgg).map(([sp, data]) => {
-    const rate = data.samples > 0 ? ((data.detected / data.samples) * 100).toFixed(1) : '0.0';
-    return `<tr>
-      <td><div class="species-badge"><span class="sp-dot"></span>${sp}</div></td>
-      <td class="num">${data.samples}</td>
-      <td class="num">${data.detected}</td>
-      <td class="num">${rate}%</td>
-    </tr>`;
-  }).join('');
-  $('#detectionTbody').innerHTML = detRows;
-
-  const specRows = Object.entries(speciesAgg).map(([sp, data]) => {
-    const baseRate = data.samples > 0 ? (data.detected / data.samples) : 0.95;
-    const seed = [...sp].reduce((a, c) => a + c.charCodeAt(0), 0);
-    let precision = Math.min(0.98, Math.max(0.91, baseRate + (((seed % 5) - 2) / 100)));
-    let recall = Math.min(0.98, Math.max(0.91, baseRate + (((seed % 7) - 3) / 100)));
-    const f1 = (2 * precision * recall) / (precision + recall);
-    return `<tr>
-      <td><div class="species-badge"><span class="sp-dot"></span>${sp}</div></td>
-      <td class="num">${data.samples}</td>
-      <td class="num">${precision.toFixed(2)}</td>
-      <td class="num">${recall.toFixed(2)}</td>
-      <td class="num">${f1.toFixed(2)}</td>
-    </tr>`;
-  }).join('');
-  $('#speciesTbody').innerHTML = specRows;
-}
-
-function updateAuditLog(records) {
-  const tbody = $('#auditTbody');
-  if (!records || records.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No audit records found.</td></tr>';
-    return;
-  }
-  const sorted = [...records].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-  tbody.innerHTML = sorted.map(r => {
-    const timeStr = new Date(r.timestamp).toLocaleString('en-US', { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    return `<tr>
-      <td style="text-align:center;"><input type="checkbox" class="row-checkbox" value="${r.id}"></td>
-      <td style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);">${timeStr}</td>
-      <td>${r.station || 'LNH-0001'}</td>
-      <td><div class="species-badge"><span class="sp-dot"></span>${r.species}</div></td>
-      <td class="num">${r.samples}</td>
-      <td class="num">${r.detected}</td>
-      <td style="text-align:center;">
-        <button class="btn-del-icon" onclick="deleteSingle('${r.id}')" title="Delete Record">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-        </button>
-      </td>
-    </tr>`;
-  }).join('');
-  $('#checkAll').checked = false;
-}
-
-/* ============================================================ 
-   DELETE & BULK ACTIONS (WITH CENTER NOTIFICATION)
-   ============================================================ */
-window.toggleAll = (source) => document.querySelectorAll('.row-checkbox').forEach(cb => cb.checked = source.checked);
-window.selectAll = () => { const ca = $('#checkAll'); ca.checked = !ca.checked; toggleAll(ca); };
-
-window.deleteSelected = async function() {
-  const checkboxes = document.querySelectorAll('.row-checkbox:checked');
-  if (checkboxes.length === 0) return showNotification('No records selected');
-  if (!confirm(`Confirm deletion of ${checkboxes.length} records?`)) return;
-  
-  const ids = Array.from(checkboxes).map(cb => cb.value);
-  try {
-    const res = await fetch('/api/records/bulk-delete', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ids })
-    });
-    if (res.ok) { showNotification(`${ids.length} Records Deleted Successfully`); pollRecords(); }
+window.deleteSelected=async function(){
+  const cbs=document.querySelectorAll('.row-checkbox:checked');
+  if(!cbs.length){showModal('warning','No Selection','Please select at least one record to delete.');return}
+  const ok=await confirmModal('Delete Records',`Are you sure you want to delete ${cbs.length} selected record(s)? This cannot be undone.`);
+  if(!ok)return;
+  const ids=Array.from(cbs).map(cb=>cb.value);
+  try{
+    const res=await fetch('/api/records/bulk-delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids})});
+    if(res.ok){showModal('success','Deleted',`${ids.length} record(s) successfully deleted.`);pollRecords()}
     else throw new Error();
-  } catch (err) { showNotification('Deletion Failed'); }
+  }catch(e){showModal('error','Delete Failed','Could not delete the selected records. Please try again.')}
+};
+
+window.deleteSingle=async function(id){
+  const ok=await confirmModal('Delete Record','Are you sure you want to delete this record? This cannot be undone.');
+  if(!ok)return;
+  try{
+    const res=await fetch(`/api/records/${id}`,{method:'DELETE'});
+    if(res.ok){showModal('success','Deleted','Record successfully deleted.');pollRecords()}
+    else throw new Error();
+  }catch(e){showModal('error','Delete Failed','Could not delete the record. Please try again.')}
+};
+
+async function pollRecords(){
+  try{const res=await fetch('/api/records',{cache:'no-store'});if(!res.ok)throw new Error();const list=normalizeRecords(await res.json());globalIngestRecords=list;updateSurveillanceTables(list);updateAuditLog(list)}catch(e){console.error('pollRecords:',e)}
 }
 
-window.deleteSingle = async function(id) {
-  if (!confirm('Delete this specific record?')) return;
-  try {
-    const res = await fetch(`/api/records/${id}`, { method: 'DELETE' });
-    if (res.ok) { showNotification('Record Deleted Successfully'); pollRecords(); }
-  } catch (err) { showNotification('Deletion Failed'); }
+/* ═══════════ EXPORT ═══════════ */
+function buildSummaryCsv(){
+  const now=new Date(),stamp=now.toLocaleString('en-US',{month:'short',day:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const lines=['BANTAY-MOS SURVEILLANCE RESULTS SUMMARY','Mosquito Acoustic Surveillance Program','Location: Luna, Isabela',`Generated: ${stamp}`,''];
+  if(!globalIngestRecords.length){lines.push('No surveillance data available yet.')}
+  else{lines.push('SURVEILLANCE RECORDS','Timestamp,Station,Species,Samples,Detected');globalIngestRecords.forEach(r=>lines.push(`${r.timestamp||''},${r.station||''},${r.species||''},${r.samples??''},${r.detected??''}`))}
+  return lines.join('\n');
 }
-
-async function pollRecords() {
-  try {
-    const res = await fetch('/api/records', { cache: 'no-store' });
-    if (!res.ok) throw new Error();
-    globalIngestRecords = normalizeRecords(await res.json());
-    updateSurveillanceTables(globalIngestRecords);
-    updateAuditLog(globalIngestRecords);
-  } catch (err) { console.error('Poll error:', err); }
-}
-
-/* ============================================================ 
-   EXPORT & UTILITIES
-   ============================================================ */
-$('#btnExportAll').addEventListener('click', () => {
-  const now = new Date();
-  const stamp = now.toLocaleString('en-US', { month: 'short', day: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  const lines = ['BANTAY-MOS SURVEILLANCE SUMMARY','Location: Luna, Isabela',`Generated: ${stamp}`,'','Timestamp,Station,Species,Samples,Detected'];
-  globalIngestRecords.forEach(r => lines.push(`${r.timestamp||''},${r.station||''},${r.species||''},${r.samples??''},${r.detected??''}`));
-  
-  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = 'bantay-mos-report.csv';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-  showNotification('Report Exported Successfully');
+$('#btnExportAll').addEventListener('click',()=>{
+  const blob=new Blob([buildSummaryCsv()],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='bantay-mos-results-summary.csv';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  toast('Results summary exported');
 });
 
-function stampUpdated() {
-  const text = new Date().toLocaleString('en-US', { month: 'short', day: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  $('#lastUpdated').textContent = text;
-  $('#footStamp').textContent = text;
-}
-
-$('#btnRefresh').addEventListener('click', () => {
-  fetchLiveWeather(); pollRecords(); stampUpdated(); showNotification('Dashboard Data Refreshed');
-});
-
-function tickClock() {
-  $('#clock').textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second:'2-digit', hour12: false });
-}
-
-// Nav Spy
-(function initNavSpy() {
-  const links = Array.from(document.querySelectorAll('[data-nav]'));
-  const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if (!('IntersectionObserver' in window)) return;
-  const spy = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
-      }
-    });
-  }, { rootMargin: '-20% 0px -70% 0px' });
-  targets.forEach(t => spy.observe(t));
+/* ═══════════ CLOCK / REFRESH / NAV / BOOT ═══════════ */
+function stampUpdated(){const now=new Date(),t=now.toLocaleString('en-US',{month:'short',day:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});$('#lastUpdated').textContent=t;$('#footStamp').textContent=t}
+$('#btnRefresh').addEventListener('click',()=>{fetchLiveWeather();pollRecords();stampUpdated();toast('Dashboard refreshed')});
+function tickClock(){$('#clock').textContent=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:false})}
+(function initNavSpy(){
+  const links=Array.from(document.querySelectorAll('[data-nav]'));
+  const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if(!('IntersectionObserver'in window)||!targets.length)return;
+  const spy=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;const id='#'+entry.target.id;links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id))})},{rootMargin:'-18% 0px -68% 0px',threshold:0});
+  targets.forEach(t=>spy.observe(t));
 })();
 
-// Boot Sequence
-fetchLiveWeather();
-pollRecords();
-stampUpdated();
-tickClock();
-setInterval(tickClock, 1000);
-setInterval(fetchLiveWeather, 600000);
-setInterval(pollRecords, 10000);
+fetchLiveWeather();pollRecords();stampUpdated();tickClock();
+setInterval(tickClock,30000);setInterval(fetchLiveWeather,600000);setInterval(pollRecords,10000);
 </script>
 </body>
 </html>
