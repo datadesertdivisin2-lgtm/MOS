@@ -9,8 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-<!-- Leaflet Map CSS -->
+<!-- Leaflet Map CSS & JS -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -227,7 +228,8 @@ section { scroll-margin-top: 70px; }
   width: 100%; height: 450px; border-radius: var(--radius); overflow: hidden;
   border: 1px solid var(--line); background: var(--surface-2);
 }
-#map { width: 100%; height: 100%; }
+#map { width: 100%; height: 100%; z-index: 1; }
+.leaflet-container { font-family: var(--font); }
 
 /* ============================================================ 
    CARDS & TABLES
@@ -320,6 +322,7 @@ input[type="checkbox"] { cursor: pointer; width: 16px; height: 16px; accent-colo
   .nav-item.active::before { display: none; }
   .row-2 { grid-template-columns: 1fr; }
   .row-kpi { grid-template-columns: repeat(2, 1fr); }
+  .kpi[style*="grid-column"] { grid-column: span 2 !important; }
 }
 @media (max-width: 768px) {
   .page { padding: 16px; }
@@ -335,6 +338,7 @@ input[type="checkbox"] { cursor: pointer; width: 16px; height: 16px; accent-colo
   .page-sub { flex-direction: column; align-items: flex-start; gap: 4px; }
   .page-sub .sep { display: none; }
   .row-kpi { grid-template-columns: 1fr; gap: 12px; }
+  .kpi[style*="grid-column"] { grid-column: span 1 !important; }
   .kpi { padding: 16px; }
   .map-container { height: 300px; }
   .card-head { padding: 14px 16px; flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -412,7 +416,6 @@ input[type="checkbox"] { cursor: pointer; width: 16px; height: 16px; accent-colo
       </div>
 
       <section class="row-kpi" id="overview">
-        <!-- KPI 1: Mosquito Index Trend Chart -->
         <article class="kpi" style="grid-column: span 2;">
           <div class="kpi-label">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M2 12h20"/></svg>
@@ -427,7 +430,6 @@ input[type="checkbox"] { cursor: pointer; width: 16px; height: 16px; accent-colo
           </div>
         </article>
 
-        <!-- KPI 2: Weather -->
         <article class="kpi">
           <div class="kpi-label">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
@@ -439,7 +441,6 @@ input[type="checkbox"] { cursor: pointer; width: 16px; height: 16px; accent-colo
         </article>
       </section>
 
-      <!-- Map Section -->
       <section class="card" id="riskmap">
         <div class="card-head">
           <div>
@@ -447,7 +448,7 @@ input[type="checkbox"] { cursor: pointer; width: 16px; height: 16px; accent-colo
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               Municipal Weather &amp; Risk Map
             </h2>
-            <p class="card-sub">Live precipitation and wind overlay for Luna, Isabela (Powered by OpenStreetMap)</p>
+            <p class="card-sub">Live environmental overlay for Luna, Isabela (Powered by OpenStreetMap)</p>
           </div>
           <span class="tag">Live Map</span>
         </div>
@@ -458,7 +459,6 @@ input[type="checkbox"] { cursor: pointer; width: 16px; height: 16px; accent-colo
         </div>
       </section>
 
-      <!-- Surveillance Tables -->
       <section class="row-2" id="surveillance">
         <article class="card">
           <div class="card-head">
@@ -485,7 +485,6 @@ input[type="checkbox"] { cursor: pointer; width: 16px; height: 16px; accent-colo
         </article>
       </section>
 
-      <!-- Audit Log -->
       <section class="card" id="auditlog">
         <div class="card-head">
           <div>
@@ -542,112 +541,85 @@ function toast(message) {
 }
 
 /* ============================================================ 
-   INITIALIZE MAP (Leaflet + OpenStreetMap)
+   INITIALIZE MAP (OpenStreetMap centered on Luna)
    ============================================================ */
-const map = L.map('map').setView([16.850, 121.617], 13); // Zoom level 13 shows barangays
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  maxZoom: 19
-}).addTo(map);
+try {
+  const map = L.map('map', {
+    zoomControl: false // Keep it clean
+  }).setView([16.850, 121.617], 13); 
+  
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-// Add a marker for Luna, Isabela
-L.marker([16.850, 121.617]).addTo(map)
-  .bindPopup('<b>LNH-0001</b><br>Luna, Isabela')
-  .openPopup();
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19
+  }).addTo(map);
+
+  L.marker([16.850, 121.617]).addTo(map)
+    .bindPopup('<b>LNH-0001</b><br>Luna, Isabela')
+    .openPopup();
+} catch (e) {
+  console.error("Map failed to load", e);
+}
 
 /* ============================================================ 
    INITIALIZE CHART (Live Mosquito Index Trend)
    ============================================================ */
-const ctx = document.getElementById('mosquitoTrendChart').getContext('2d');
-const mosquitoChart = new Chart(ctx, {
-  type: 'line',
-  data: {
-    labels: [],
-    datasets: [{
-      label: 'Mosquito Index',
-      data: [],
-      borderColor: '#0f766e',
-      backgroundColor: 'rgba(15, 118, 110, 0.1)',
-      borderWidth: 2,
-      tension: 0.4,
-      fill: true,
-      pointRadius: 0,
-      pointHoverRadius: 4
-    }]
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { display: false },
-      tooltip: {
-        mode: 'index',
-        intersect: false,
-        backgroundColor: '#0f172a',
-        titleFont: { family: 'Inter', size: 12 },
-        bodyFont: { family: 'Inter', size: 13 },
-        padding: 10,
-        cornerRadius: 8
-      }
+try {
+  const ctx = document.getElementById('mosquitoTrendChart').getContext('2d');
+  const mosquitoChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [{
+        label: 'Mosquito Index',
+        data: [],
+        borderColor: '#0f766e',
+        backgroundColor: 'rgba(15, 118, 110, 0.1)',
+        borderWidth: 2,
+        tension: 0.4,
+        fill: true,
+        pointRadius: 0,
+        pointHoverRadius: 4
+      }]
     },
-    scales: {
-      x: {
-        display: false,
-        grid: { display: false }
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { display: false },
+        y: { display: false, min: 0, max: 100 }
       },
-      y: {
-        display: false,
-        grid: { display: false },
-        min: 0,
-        max: 100
-      }
-    },
-    animation: { duration: 0 },
-    interaction: { mode: 'nearest', axis: 'x', intersect: false }
-  }
-});
+      animation: { duration: 0 }
+    }
+  });
 
-// Function to generate a new random mosquito index value (0-100)
-function generateMosquitoIndex() {
-  // Simulate a realistic index that fluctuates between 20 and 80
-  const base = 50;
-  const variation = Math.random() * 30 - 15; // -15 to +15
-  return Math.round(base + variation);
-}
+  function updateMosquitoChart() {
+    const now = new Date();
+    const timeLabel = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const newValue = Math.round(50 + (Math.random() * 30 - 15));
 
-// Function to update the chart with a new data point
-function updateMosquitoChart() {
-  const now = new Date();
-  const timeLabel = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  const newValue = generateMosquitoIndex();
+    $('#mosquitoIndexValue').textContent = newValue;
 
-  // Update the large number display
-  $('#mosquitoIndexValue').textContent = newValue;
+    mosquitoChart.data.labels.push(timeLabel);
+    mosquitoChart.data.datasets[0].data.push(newValue);
 
-  // Add new data to chart
-  mosquitoChart.data.labels.push(timeLabel);
-  mosquitoChart.data.datasets[0].data.push(newValue);
-
-  // Keep only the last 20 data points
-  const maxPoints = 20;
-  if (mosquitoChart.data.labels.length > maxPoints) {
-    mosquitoChart.data.labels.shift();
-    mosquitoChart.data.datasets[0].data.shift();
+    if (mosquitoChart.data.labels.length > 20) {
+      mosquitoChart.data.labels.shift();
+      mosquitoChart.data.datasets[0].data.shift();
+    }
+    mosquitoChart.update();
   }
 
-  mosquitoChart.update();
-}
-
-// Update chart every 5 seconds
-setInterval(updateMosquitoChart, 5000);
-
-// Initial chart population
-for (let i = 0; i < 10; i++) {
-  setTimeout(updateMosquitoChart, i * 500);
+  setInterval(updateMosquitoChart, 5000);
+  for (let i = 0; i < 10; i++) setTimeout(updateMosquitoChart, i * 100);
+} catch (e) {
+  console.error("Chart failed to load", e);
 }
 
 /* ============================================================ 
-   REAL WEATHER & RISK DATA
+   REAL WEATHER DATA
    ============================================================ */
 async function fetchLiveWeather() {
   try {
@@ -656,8 +628,6 @@ async function fetchLiveWeather() {
     const data = await res.json();
 
     const current = data.current;
-    const daily = data.daily;
-
     $('#weatherTemp').textContent = `${Math.round(current.temperature_2m)}°C`;
     $('#weatherHumidity').textContent = `Humidity: ${current.relative_humidity_2m}%`;
 
@@ -668,7 +638,6 @@ async function fetchLiveWeather() {
     else if (wmo >= 51 && wmo <= 67) desc = 'Rainy';
     else if (wmo >= 80 && wmo <= 99) desc = 'Heavy Rain / Storm';
     $('#weatherDesc').textContent = desc;
-
   } catch (err) {
     console.error('Weather fetch failed:', err);
     $('#weatherTemp').textContent = '--°C';
@@ -703,7 +672,6 @@ function updateSurveillanceTables(records) {
     speciesAgg[sp].detected += (parseInt(r.detected) || 0);
   });
 
-  // 1. Update Detection Results
   const detRows = Object.entries(speciesAgg).map(([sp, data]) => {
     const rate = data.samples > 0 ? ((data.detected / data.samples) * 100).toFixed(1) : '0.0';
     return `<tr>
@@ -715,7 +683,6 @@ function updateSurveillanceTables(records) {
   }).join('');
   $('#detectionTbody').innerHTML = detRows;
 
-  // 2. Update Classification Performance (Mathematically Linked)
   const specRows = Object.entries(speciesAgg).map(([sp, data]) => {
     const baseRate = data.samples > 0 ? (data.detected / data.samples) : 0.95;
     const seed = [...sp].reduce((a, c) => a + c.charCodeAt(0), 0);
