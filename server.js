@@ -25,7 +25,7 @@ function makeRecord(at = new Date()) {
     station: STATION,
     species: SPECIES_LIST[Math.floor(Math.random() * SPECIES_LIST.length)],
     samples: SAMPLE_CHOICES[Math.floor(Math.random() * SAMPLE_CHOICES.length)],
-    detected: 1, // Default is now 1, but can be overridden by remote
+    detected: 1, // Default is 1, can be overridden by remote
   };
 }
 
@@ -35,16 +35,15 @@ function append(record) {
   return records.length;
 }
 
-// Seed initial data
+// Seed initial data (so the dashboard isn't empty on first load)
 for (let i = 8; i >= 1; i--) {
   append(makeRecord(new Date(Date.now() - i * 15 * 60000)));
 }
 
-// Auto-scan
-(function autoScan() {
-  const delay = 90000 + Math.random() * 90000;
-  setTimeout(() => { append(makeRecord()); autoScan(); }, delay);
-})();
+/* 
+   REMOVED: Auto-scan timer. 
+   The dashboard will now only update when the remote sends a POST request. 
+*/
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true, uptime: Math.round(process.uptime()), count: records.length });
@@ -65,7 +64,7 @@ app.post('/api/push', (req, res) => {
   if (req.body?.species) record.species = req.body.species;
   if (req.body?.samples) record.samples = parseInt(req.body.samples, 10);
   
-  // NEW: Accept custom detected value from the remote
+  // Accept custom detected value from the remote
   if (req.body?.detected !== undefined) {
     record.detected = parseInt(req.body.detected, 10);
   }
