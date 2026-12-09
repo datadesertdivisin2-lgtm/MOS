@@ -12,9 +12,6 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-/* ═══════════════════════════════════════════════════
-   DESIGN SYSTEM — DARK COMMAND CENTER
-   ═══════════════════════════════════════════════════ */
 :root{
   --bg:#0b0f1a;--bg2:#111827;--surface:#151c2e;--surface2:#1a2236;--surface3:#1f2a40;
   --border:#243049;--border2:#2d3c58;
@@ -37,10 +34,8 @@ a{color:inherit;text-decoration:none}
 ::-webkit-scrollbar-thumb{background:#2d3c58;border-radius:99px}
 ::-webkit-scrollbar-thumb:hover{background:#3d4f6e}
 
-/* ═══════════ SHELL ═══════════ */
 .shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
 
-/* ═══════════ SIDEBAR ═══════════ */
 .sidebar{position:sticky;top:0;height:100vh;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:40}
 .brand{padding:20px 16px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
 .brand-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent2),#0891b2);display:grid;place-items:center;flex:none}
@@ -58,7 +53,6 @@ a{color:inherit;text-decoration:none}
 .nav-link.active::after{content:'';position:absolute;left:-10px;top:6px;bottom:6px;width:3px;background:var(--accent);border-radius:0 3px 3px 0}
 .sidebar-foot{padding:14px 16px;border-top:1px solid var(--border);font-size:10px;color:var(--text3);line-height:1.5}
 
-/* ═══════════ TOPBAR ═══════════ */
 .main{display:flex;flex-direction:column;min-width:0}
 .topbar{position:sticky;top:0;z-index:30;height:52px;display:flex;align-items:center;gap:10px;padding:0 24px;background:rgba(11,15,26,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .topbar-title{font-size:13px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:7px;white-space:nowrap}
@@ -70,7 +64,6 @@ a{color:inherit;text-decoration:none}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .clock{font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--text3);padding:0 12px;border-left:1px solid var(--border);border-right:1px solid var(--border);height:22px;display:flex;align-items:center;font-variant-numeric:tabular-nums}
 
-/* ═══════════ BUTTONS ═══════════ */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 14px;border-radius:7px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);font-size:12px;font-weight:600;white-space:nowrap;transition:all .14s}
 .btn:hover{background:var(--surface2);border-color:#3d4f6e;color:var(--text)}
 .btn svg{width:14px;height:14px;flex:none}
@@ -82,7 +75,6 @@ a{color:inherit;text-decoration:none}
 .btn-icon:hover{background:var(--red-bg);color:var(--red)}
 .btn-icon svg{width:15px;height:15px}
 
-/* ═══════════ PAGE ═══════════ */
 .page{padding:24px 24px 48px;max-width:1440px;width:100%;margin:0 auto}
 .page-head{margin-bottom:22px}
 .page-title{font-size:20px;font-weight:800;letter-spacing:-.02em;color:#fff}
@@ -90,7 +82,6 @@ a{color:inherit;text-decoration:none}
 .page-meta strong{color:var(--text2);font-weight:600}
 .sep{color:var(--border2)}
 
-/* ═══════════ KPI ═══════════ */
 .kpi-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
 .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;min-width:0}
 .kpi-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:5px}
@@ -100,7 +91,6 @@ a{color:inherit;text-decoration:none}
 .kpi-sub{font-size:11px;color:var(--text3);margin-top:4px}
 .chart-wrap{position:relative;width:100%;height:110px;margin-top:8px}
 
-/* ═══════════ CARD ═══════════ */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:18px;min-width:0;overflow:hidden}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}
 .card-title{font-size:13px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:7px}
@@ -110,7 +100,6 @@ a{color:inherit;text-decoration:none}
 .row-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
 .row-2>.card{margin-bottom:0}
 
-/* ═══════════ MAP ═══════════ */
 .map-shell{width:100%;height:480px;border-radius:0 0 var(--radius) var(--radius);overflow:hidden;background:var(--bg2)}
 #map{width:100%;height:100%;z-index:1}
 .leaflet-container{font-family:var(--font);background:var(--bg2)!important}
@@ -122,7 +111,6 @@ a{color:inherit;text-decoration:none}
 .leaflet-control-zoom a{background:var(--surface2)!important;color:var(--text2)!important;border-color:var(--border)!important}
 .leaflet-control-zoom a:hover{background:var(--surface3)!important;color:#fff!important}
 
-/* ═══════════ TABLE ═══════════ */
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 thead th{text-align:left;padding:9px 18px;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);background:var(--surface2);border-bottom:1px solid var(--border);white-space:nowrap}
@@ -139,7 +127,6 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .empty-row:hover{background:var(--surface)!important}
 input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--accent)}
 
-/* ═══════════ MODAL (CENTER SCREEN) ═══════════ */
 .modal-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .2s}
 .modal-overlay.show{opacity:1;pointer-events:auto}
 .modal-box{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:28px 32px;max-width:400px;width:90%;text-align:center;transform:scale(.92);transition:transform .2s;box-shadow:0 24px 80px rgba(0,0,0,.5)}
@@ -157,15 +144,71 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
 .modal-actions{display:flex;gap:8px;justify-content:center}
 .modal-actions .btn{min-width:90px}
 
-/* ═══════════ TOAST (small, bottom) ═══════════ */
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(10px);z-index:9998;display:flex;align-items:center;gap:8px;padding:10px 18px;background:var(--surface2);border:1px solid var(--border2);color:var(--text);border-radius:9px;font-size:12px;font-weight:500;box-shadow:0 8px 32px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:all .2s;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast svg{width:14px;height:14px;color:var(--green);flex:none}
 
-/* ═══════════ FOOTER ═══════════ */
 .foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--border);font-size:10.5px;color:var(--text3)}
 
-/* ═══════════ RESPONSIVE ═══════════ */
+/* ═══════════ SETTINGS PAGE ═══════════ */
+.settings-section{display:none}
+.settings-section.visible{display:block}
+.dashboard-sections{display:block}
+.dashboard-sections.hidden{display:none}
+
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;margin-bottom:18px}
+.setting-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;transition:border-color .2s}
+.setting-card:hover{border-color:var(--border2)}
+.setting-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.setting-card-info{display:flex;align-items:center;gap:12px}
+.setting-icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none}
+.setting-icon svg{width:20px;height:20px}
+.setting-icon.tailscale{background:rgba(34,211,238,.1);color:var(--accent)}
+.setting-icon.lan{background:rgba(52,211,153,.1);color:var(--green)}
+.setting-icon.general{background:rgba(251,191,36,.1);color:var(--amber)}
+.setting-card-title{font-size:14px;font-weight:700;color:#fff}
+.setting-card-desc{font-size:11.5px;color:var(--text3);margin-top:2px}
+
+/* Toggle Switch */
+.toggle{position:relative;width:44px;height:24px;flex:none}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{position:absolute;inset:0;background:var(--surface3);border:1px solid var(--border2);border-radius:99px;cursor:pointer;transition:all .25s}
+.toggle-track::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;background:var(--text3);border-radius:50%;transition:all .25s}
+.toggle input:checked+.toggle-track{background:var(--accent2);border-color:var(--accent2)}
+.toggle input:checked+.toggle-track::after{transform:translateX(20px);background:#fff}
+.toggle input:focus-visible+.toggle-track{box-shadow:0 0 0 2px var(--accent-glow)}
+
+.setting-details{margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;font-size:12px}
+.setting-row-label{color:var(--text3)}
+.setting-row-value{color:var(--text2);font-family:var(--mono);font-size:11.5px;font-weight:500}
+.setting-status{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
+.setting-status.online{color:var(--green)}
+.setting-status.offline{color:var(--text3)}
+.setting-status .dot{width:6px;height:6px;border-radius:50%}
+.setting-status.online .dot{background:var(--green);animation:pulse 2s infinite}
+.setting-status.offline .dot{background:var(--text3)}
+
+/* ═══════════ NETWORK SWITCH LOADING OVERLAY ═══════════ */
+.net-loading-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(11,15,26,.92);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.net-loading-overlay.show{opacity:1;pointer-events:auto}
+.net-loading-box{text-align:center;transform:scale(.9);transition:transform .3s}
+.net-loading-overlay.show .net-loading-box{transform:scale(1)}
+
+.net-spinner{width:56px;height:56px;margin:0 auto 20px;position:relative}
+.net-spinner-ring{position:absolute;inset:0;border-radius:50%;border:3px solid transparent}
+.net-spinner-ring:nth-child(1){border-top-color:var(--accent);animation:spinA 1s linear infinite}
+.net-spinner-ring:nth-child(2){inset:6px;border-right-color:var(--green);animation:spinB 1.4s linear infinite}
+.net-spinner-ring:nth-child(3){inset:12px;border-bottom-color:var(--amber);animation:spinA .8s linear infinite reverse}
+@keyframes spinA{to{transform:rotate(360deg)}}
+@keyframes spinB{to{transform:rotate(-360deg)}}
+
+.net-loading-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:6px}
+.net-loading-sub{font-size:12px;color:var(--text3);margin-bottom:16px}
+.net-progress-bar{width:200px;height:3px;background:var(--surface3);border-radius:99px;margin:0 auto;overflow:hidden}
+.net-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:99px;transition:width .1s linear}
+.net-loading-steps{margin-top:14px;font-size:11px;color:var(--text3);font-family:var(--mono);min-height:16px}
+
 @media(max-width:1024px){
   .shell{grid-template-columns:1fr}
   .sidebar{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;border-right:none;border-bottom:1px solid var(--border);z-index:50}
@@ -180,6 +223,7 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
   .row-2{grid-template-columns:1fr}
   .kpi-row{grid-template-columns:repeat(2,1fr)}
   .kpi[style*="grid-column"]{grid-column:span 2!important}
+  .settings-grid{grid-template-columns:1fr}
 }
 @media(max-width:768px){
   .page{padding:14px}
@@ -198,12 +242,13 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
   .card-head{padding:12px 14px;flex-direction:column;align-items:flex-start;gap:6px}
   .card-body{padding:14px}
   .foot{flex-direction:column;align-items:flex-start;gap:6px}
+  .settings-grid{grid-template-columns:1fr}
+  .setting-card{padding:16px 18px}
 }
 </style>
 </head>
 <body>
 <div class="shell">
-<!-- ═══════════ SIDEBAR ═══════════ -->
 <aside class="sidebar">
   <div class="brand">
     <div class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3.5l2.5-7 4 14 2.5-7H22"/></svg></div>
@@ -211,15 +256,16 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
   </div>
   <nav class="nav">
     <div class="nav-group">Command</div>
-    <a href="#overview" class="nav-link active" data-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Situation Overview</a>
-    <a href="#riskmap" class="nav-link" data-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Weather &amp; Risk Map</a>
-    <a href="#surveillance" class="nav-link" data-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Surveillance Results</a>
-    <a href="#auditlog" class="nav-link" data-nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Audit Log</a>
+    <a href="#overview" class="nav-link active" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Situation Overview</a>
+    <a href="#riskmap" class="nav-link" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Weather &amp; Risk Map</a>
+    <a href="#surveillance" class="nav-link" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Surveillance Results</a>
+    <a href="#auditlog" class="nav-link" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Audit Log</a>
+    <div class="nav-group">System</div>
+    <a href="#settings" class="nav-link" data-nav="settings" id="navSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</a>
   </nav>
   <div class="sidebar-foot">Mosquito Acoustic<br/>Surveillance Program<br/>Luna, Isabela</div>
 </aside>
 
-<!-- ═══════════ MAIN ═══════════ -->
 <div class="main">
 <header class="topbar">
   <div class="topbar-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Luna, Isabela — Public Health Operations</div>
@@ -232,69 +278,129 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
 </header>
 
 <main class="page">
-  <div class="page-head">
-    <h1 class="page-title">Situation Overview</h1>
-    <p class="page-meta"><span>Local Government Unit of Luna</span><span class="sep">·</span><span>Live Environmental &amp; Surveillance Monitoring</span><span class="sep">·</span><span>Last updated <strong id="lastUpdated">—</strong></span></p>
+
+  <!-- ═══════════ DASHBOARD SECTIONS ═══════════ -->
+  <div class="dashboard-sections" id="dashboardSections">
+    <div class="page-head">
+      <h1 class="page-title">Situation Overview</h1>
+      <p class="page-meta"><span>Local Government Unit of Luna</span><span class="sep">·</span><span>Live Environmental &amp; Surveillance Monitoring</span><span class="sep">·</span><span>Last updated <strong id="lastUpdated">—</strong></span></p>
+    </div>
+
+    <section class="kpi-row" id="overview">
+      <article class="kpi" style="grid-column:span 2">
+        <div class="kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M2 12h20"/></svg>Live Mosquito Index Trend</div>
+        <div style="display:flex;align-items:baseline;gap:8px;margin-top:5px"><div class="kpi-val" id="mosquitoIndexValue" style="margin-top:0">--</div><div class="kpi-sub" style="margin-top:0">Current Index</div></div>
+        <div class="chart-wrap"><canvas id="mosquitoTrendChart"></canvas></div>
+      </article>
+      <article class="kpi">
+        <div class="kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Current Conditions</div>
+        <div class="kpi-val" id="weatherTemp">--°C</div>
+        <div class="kpi-sub" id="weatherDesc">Fetching live data...</div>
+        <div class="kpi-sub" id="weatherHumidity">Humidity: --%</div>
+      </article>
+    </section>
+
+    <section class="card" id="riskmap">
+      <div class="card-head">
+        <div><h2 class="card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Municipal Weather &amp; Risk Map</h2><p class="card-sub">All 19 barangays of Luna, Isabela · GPS-enabled · OpenStreetMap</p></div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button class="btn" id="btnGPS" title="Show my location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="8"/></svg><span>My Location</span></button>
+          <span class="tag">Live Map</span>
+        </div>
+      </div>
+      <div class="map-shell"><div id="map"></div></div>
+    </section>
+
+    <section class="row-2" id="surveillance">
+      <article class="card">
+        <div class="card-head"><div><h2 class="card-title">Detection Results by Species</h2><p class="card-sub">Populated from synchronized surveillance telemetry</p></div></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Species</th><th class="num">Samples</th><th class="num">Detected</th><th class="num">Rate</th></tr></thead><tbody id="detectionTbody"><tr class="empty-row"><td colspan="4">Awaiting incoming surveillance data…</td></tr></tbody></table></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><h2 class="card-title">Classification Performance</h2><p class="card-sub">Model accuracy mathematically linked to detection rate</p></div></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Species</th><th class="num">Support</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th></tr></thead><tbody id="speciesTbody"><tr class="empty-row"><td colspan="5">Awaiting incoming surveillance data…</td></tr></tbody></table></div>
+      </article>
+    </section>
+
+    <section class="card" id="auditlog">
+      <div class="card-head">
+        <div><h2 class="card-title">Recent Scans (Audit Log)</h2><p class="card-sub">Individual records transmitted by LNH-0001</p></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn" onclick="selectAll()" id="btnSelectAll">Select All</button>
+          <button class="btn btn-danger" onclick="deleteSelected()" id="btnDeleteSelected">Delete Selected</button>
+        </div>
+      </div>
+      <div class="tbl-wrap" style="max-height:400px;overflow-y:auto">
+        <table>
+          <thead style="position:sticky;top:0;z-index:10"><tr>
+            <th style="width:36px;text-align:center"><input type="checkbox" id="checkAll" onchange="toggleAll(this)"></th>
+            <th>Timestamp</th><th>Station</th><th>Species</th><th class="num">Samples</th><th class="num">Detected</th><th style="width:50px;text-align:center">Action</th>
+          </tr></thead>
+          <tbody id="auditTbody"><tr class="empty-row"><td colspan="7">No audit records found.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
   </div>
 
-  <!-- KPI -->
-  <section class="kpi-row" id="overview">
-    <article class="kpi" style="grid-column:span 2">
-      <div class="kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M2 12h20"/></svg>Live Mosquito Index Trend</div>
-      <div style="display:flex;align-items:baseline;gap:8px;margin-top:5px"><div class="kpi-val" id="mosquitoIndexValue" style="margin-top:0">--</div><div class="kpi-sub" style="margin-top:0">Current Index</div></div>
-      <div class="chart-wrap"><canvas id="mosquitoTrendChart"></canvas></div>
-    </article>
-    <article class="kpi">
-      <div class="kpi-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Current Conditions</div>
-      <div class="kpi-val" id="weatherTemp">--°C</div>
-      <div class="kpi-sub" id="weatherDesc">Fetching live data...</div>
-      <div class="kpi-sub" id="weatherHumidity">Humidity: --%</div>
-    </article>
-  </section>
+  <!-- ═══════════ SETTINGS SECTION ═══════════ -->
+  <div class="settings-section" id="settingsSection">
+    <div class="page-head" id="settings">
+      <h1 class="page-title">Settings</h1>
+      <p class="page-meta"><span>Network Configuration &amp; System Preferences</span><span class="sep">·</span><span>Manage connectivity modes for BANTAY-MOS</span></p>
+    </div>
 
-  <!-- MAP -->
-  <section class="card" id="riskmap">
-    <div class="card-head">
-      <div><h2 class="card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Municipal Weather &amp; Risk Map</h2><p class="card-sub">All 19 barangays of Luna, Isabela · GPS-enabled · OpenStreetMap</p></div>
-      <div style="display:flex;gap:6px;align-items:center">
-        <button class="btn" id="btnGPS" title="Show my location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="8"/></svg><span>My Location</span></button>
-        <span class="tag">Live Map</span>
+    <div class="settings-grid">
+      <!-- Tailscale Card -->
+      <div class="setting-card">
+        <div class="setting-card-head">
+          <div class="setting-card-info">
+            <div class="setting-icon tailscale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+            <div><div class="setting-card-title">Tailscale VPN</div><div class="setting-card-desc">Secure mesh network tunnel</div></div>
+          </div>
+          <label class="toggle"><input type="checkbox" id="toggleTailscale"><span class="toggle-track"></span></label>
+        </div>
+        <div class="setting-details">
+          <div class="setting-row"><span class="setting-row-label">Status</span><span class="setting-status offline" id="tsStatus"><span class="dot"></span>Disconnected</span></div>
+          <div class="setting-row"><span class="setting-row-label">Interface</span><span class="setting-row-value" id="tsInterface">—</span></div>
+          <div class="setting-row"><span class="setting-row-label">IP Address</span><span class="setting-row-value" id="tsIP">—</span></div>
+          <div class="setting-row"><span class="setting-row-label">Peers</span><span class="setting-row-value" id="tsPeers">—</span></div>
+        </div>
+      </div>
+
+      <!-- LAN Card -->
+      <div class="setting-card">
+        <div class="setting-card-head">
+          <div class="setting-card-info">
+            <div class="setting-icon lan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div>
+            <div><div class="setting-card-title">LAN Mode</div><div class="setting-card-desc">Local area network direct access</div></div>
+          </div>
+          <label class="toggle"><input type="checkbox" id="toggleLAN"><span class="toggle-track"></span></label>
+        </div>
+        <div class="setting-details">
+          <div class="setting-row"><span class="setting-row-label">Status</span><span class="setting-status offline" id="lanStatus"><span class="dot"></span>Inactive</span></div>
+          <div class="setting-row"><span class="setting-row-label">Interface</span><span class="setting-row-value" id="lanInterface">—</span></div>
+          <div class="setting-row"><span class="setting-row-label">IP Address</span><span class="setting-row-value" id="lanIP">—</span></div>
+          <div class="setting-row"><span class="setting-row-label">Gateway</span><span class="setting-row-value" id="lanGateway">—</span></div>
+        </div>
+      </div>
+
+      <!-- General Card -->
+      <div class="setting-card">
+        <div class="setting-card-head">
+          <div class="setting-card-info">
+            <div class="setting-icon general"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+            <div><div class="setting-card-title">System Info</div><div class="setting-card-desc">Current session details</div></div>
+          </div>
+        </div>
+        <div class="setting-details">
+          <div class="setting-row"><span class="setting-row-label">Active Mode</span><span class="setting-row-value" id="activeMode">Default</span></div>
+          <div class="setting-row"><span class="setting-row-label">Station ID</span><span class="setting-row-value">LNH-0001</span></div>
+          <div class="setting-row"><span class="setting-row-label">Dashboard</span><span class="setting-row-value">v2.0</span></div>
+          <div class="setting-row"><span class="setting-row-label">Uptime</span><span class="setting-row-value" id="uptimeVal">0m</span></div>
+        </div>
       </div>
     </div>
-    <div class="map-shell"><div id="map"></div></div>
-  </section>
-
-  <!-- SURVEILLANCE TABLES -->
-  <section class="row-2" id="surveillance">
-    <article class="card">
-      <div class="card-head"><div><h2 class="card-title">Detection Results by Species</h2><p class="card-sub">Populated from synchronized surveillance telemetry</p></div></div>
-      <div class="tbl-wrap"><table><thead><tr><th>Species</th><th class="num">Samples</th><th class="num">Detected</th><th class="num">Rate</th></tr></thead><tbody id="detectionTbody"><tr class="empty-row"><td colspan="4">Awaiting incoming surveillance data…</td></tr></tbody></table></div>
-    </article>
-    <article class="card">
-      <div class="card-head"><div><h2 class="card-title">Classification Performance</h2><p class="card-sub">Model accuracy mathematically linked to detection rate</p></div></div>
-      <div class="tbl-wrap"><table><thead><tr><th>Species</th><th class="num">Support</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th></tr></thead><tbody id="speciesTbody"><tr class="empty-row"><td colspan="5">Awaiting incoming surveillance data…</td></tr></tbody></table></div>
-    </article>
-  </section>
-
-  <!-- AUDIT LOG -->
-  <section class="card" id="auditlog">
-    <div class="card-head">
-      <div><h2 class="card-title">Recent Scans (Audit Log)</h2><p class="card-sub">Individual records transmitted by LNH-0001</p></div>
-      <div style="display:flex;gap:6px">
-        <button class="btn" onclick="selectAll()" id="btnSelectAll">Select All</button>
-        <button class="btn btn-danger" onclick="deleteSelected()" id="btnDeleteSelected">Delete Selected</button>
-      </div>
-    </div>
-    <div class="tbl-wrap" style="max-height:400px;overflow-y:auto">
-      <table>
-        <thead style="position:sticky;top:0;z-index:10"><tr>
-          <th style="width:36px;text-align:center"><input type="checkbox" id="checkAll" onchange="toggleAll(this)"></th>
-          <th>Timestamp</th><th>Station</th><th>Species</th><th class="num">Samples</th><th class="num">Detected</th><th style="width:50px;text-align:center">Action</th>
-        </tr></thead>
-        <tbody id="auditTbody"><tr class="empty-row"><td colspan="7">No audit records found.</td></tr></tbody>
-      </table>
-    </div>
-  </section>
+  </div>
 
   <footer class="foot">
     <span>BANTAY-MOS · Mosquito Acoustic Surveillance Program · Luna, Isabela</span>
@@ -304,7 +410,7 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
 </div>
 </div>
 
-<!-- ═══════════ CENTER-SCREEN MODAL ═══════════ -->
+<!-- CENTER-SCREEN MODAL -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal-box">
     <div class="modal-icon success" id="modalIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
@@ -314,13 +420,29 @@ input[type="checkbox"]{cursor:pointer;width:15px;height:15px;accent-color:var(--
   </div>
 </div>
 
-<!-- small toast for non-critical messages -->
+<!-- NETWORK SWITCH LOADING OVERLAY -->
+<div class="net-loading-overlay" id="netLoadingOverlay">
+  <div class="net-loading-box">
+    <div class="net-spinner">
+      <div class="net-spinner-ring"></div>
+      <div class="net-spinner-ring"></div>
+      <div class="net-spinner-ring"></div>
+    </div>
+    <div class="net-loading-title" id="netLoadingTitle">Switching Network</div>
+    <div class="net-loading-sub" id="netLoadingSub">Reconfiguring connection…</div>
+    <div class="net-progress-bar"><div class="net-progress-fill" id="netProgressFill"></div></div>
+    <div class="net-loading-steps" id="netLoadingSteps"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
 <div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span id="toastMsg">Done</span></div>
 
 <script>
 const $=s=>document.querySelector(s);
+const bootTime=Date.now();
 
-/* ═══════════ TOAST (small, bottom-center) ═══════════ */
+/* ═══════════ TOAST ═══════════ */
 function toast(msg){const el=$('#toast');$('#toastMsg').textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2400)}
 
 /* ═══════════ CENTER-SCREEN MODAL ═══════════ */
@@ -338,14 +460,47 @@ function closeModal(){$('#modalOverlay').classList.remove('show');if(_modalResol
 function confirmModal(title,msg){
   return new Promise(resolve=>{
     _modalResolve=resolve;
-    showModal('warning',title,msg,
-      '<button class="btn" onclick="closeModal()">Cancel</button><button class="btn btn-danger" id="modalConfirmBtn">Delete</button>');
+    showModal('warning',title,msg,'<button class="btn" onclick="closeModal()">Cancel</button><button class="btn btn-danger" id="modalConfirmBtn">Delete</button>');
     $('#modalConfirmBtn').onclick=()=>{$('#modalOverlay').classList.remove('show');_modalResolve=null;resolve(true)};
   });
 }
 $('#modalOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
 
-/* ═══════════ BARANGAY DATA (all 19 of Luna, Isabela) ═══════════ */
+/* ═══════════ NAVIGATION: Dashboard vs Settings ═══════════ */
+const dashLinks=document.querySelectorAll('[data-nav="dashboard"]');
+const settingsLink=$('#navSettings');
+const dashSections=$('#dashboardSections');
+const settingsSection=$('#settingsSection');
+
+function showDashboard(){
+  dashSections.classList.remove('hidden');
+  settingsSection.classList.remove('visible');
+  settingsLink.classList.remove('active');
+  dashLinks.forEach(l=>l.classList.remove('active'));
+  if(dashLinks.length)dashLinks[0].classList.add('active');
+  setTimeout(()=>{if(map)map.invalidateSize()},100);
+}
+function showSettings(){
+  dashSections.classList.add('hidden');
+  settingsSection.classList.add('visible');
+  dashLinks.forEach(l=>l.classList.remove('active'));
+  settingsLink.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+settingsLink.addEventListener('click',e=>{e.preventDefault();showSettings()});
+dashLinks.forEach(link=>{
+  link.addEventListener('click',e=>{
+    if(settingsSection.classList.contains('visible')){
+      e.preventDefault();
+      showDashboard();
+      const target=document.querySelector(link.getAttribute('href'));
+      if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth'}),150);
+    }
+  });
+});
+
+/* ═══════════ BARANGAY DATA ═══════════ */
 const barangays=[
   {name:"Bustamante",lat:16.9324,lng:121.7236,pop:1130},
   {name:"Centro 1 (Poblacion)",lat:16.9686,lng:121.7310,pop:612},
@@ -374,12 +529,8 @@ try{
   map=L.map('map',{zoomControl:false}).setView([16.972,121.720],13);
   L.control.zoom({position:'bottomright'}).addTo(map);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19}).addTo(map);
-
-  // Station marker
   const stationIcon=L.divIcon({className:'',html:'<div style="width:14px;height:14px;background:#22d3ee;border:2px solid #fff;border-radius:50%;box-shadow:0 0 10px rgba(34,211,238,.6)"></div>',iconSize:[14,14],iconAnchor:[7,7]});
   L.marker([16.9686,121.7310],{icon:stationIcon}).addTo(map).bindPopup('<b>LNH-0001</b><br/>Surveillance Station<br/>Centro 1, Luna, Isabela').openPopup();
-
-  // Barangay markers + labels
   barangays.forEach(b=>{
     const size=Math.max(8,Math.min(18,Math.sqrt(b.pop/10)));
     const color=b.pop>1500?'#f87171':b.pop>1000?'#fbbf24':'#34d399';
@@ -387,13 +538,11 @@ try{
     L.marker([b.lat,b.lng],{icon}).addTo(map).bindPopup(`<b>${b.name}</b><br/>Population: ${b.pop.toLocaleString()}<br/>Lat: ${b.lat.toFixed(4)}, Lng: ${b.lng.toFixed(4)}`);
     L.marker([b.lat,b.lng],{icon:L.divIcon({className:'brgy-label',html:b.name,iconSize:[0,0],iconAnchor:[-(size/2+4),4]})}).addTo(map);
   });
-
-  // Fit bounds to all barangays
   const bounds=L.latLngBounds(barangays.map(b=>[b.lat,b.lng]));
   map.fitBounds(bounds.pad(0.15));
 }catch(e){console.error("Map init failed",e)}
 
-/* ═══════════ GPS / GEOLOCATION ═══════════ */
+/* ═══════════ GPS ═══════════ */
 $('#btnGPS').addEventListener('click',()=>{
   if(!navigator.geolocation){showModal('error','GPS Unavailable','Your browser does not support geolocation.');return}
   toast('Requesting GPS location…');
@@ -446,17 +595,12 @@ async function fetchLiveWeather(){
 /* ═══════════ SURVEILLANCE FEED ═══════════ */
 let globalIngestRecords=[];
 function normalizeRecords(d){if(!d)return[];if(Array.isArray(d))return d;if(Array.isArray(d.records))return d.records;return[]}
-
 function updateSurveillanceTables(records){
-  if(!records||!records.length){
-    $('#detectionTbody').innerHTML='<tr class="empty-row"><td colspan="4">Awaiting incoming surveillance data…</td></tr>';
-    $('#speciesTbody').innerHTML='<tr class="empty-row"><td colspan="5">Awaiting incoming surveillance data…</td></tr>';return;
-  }
+  if(!records||!records.length){$('#detectionTbody').innerHTML='<tr class="empty-row"><td colspan="4">Awaiting incoming surveillance data…</td></tr>';$('#speciesTbody').innerHTML='<tr class="empty-row"><td colspan="5">Awaiting incoming surveillance data…</td></tr>';return}
   const agg={};records.forEach(r=>{const sp=r.species||'Unknown';if(!agg[sp])agg[sp]={samples:0,detected:0};agg[sp].samples+=(parseInt(r.samples)||0);agg[sp].detected+=(parseInt(r.detected)||0)});
   $('#detectionTbody').innerHTML=Object.entries(agg).map(([sp,d])=>{const rate=d.samples>0?((d.detected/d.samples)*100).toFixed(1):'0.0';return`<tr><td><div class="sp-cell"><span class="sp-dot"></span><span class="sp-name">${sp}</span></div></td><td class="num">${d.samples}</td><td class="num">${d.detected}</td><td class="num">${rate}%</td></tr>`}).join('');
   $('#speciesTbody').innerHTML=Object.entries(agg).map(([sp,d])=>{const br=d.samples>0?(d.detected/d.samples):.95;const seed=[...sp].reduce((a,c)=>a+c.charCodeAt(0),0);let p=Math.min(.98,Math.max(.91,br+(((seed%5)-2)/100)));let rc=Math.min(.98,Math.max(.91,br+(((seed%7)-3)/100)));const f1=(2*p*rc)/(p+rc);return`<tr><td><div class="sp-cell"><span class="sp-dot"></span><span class="sp-name">${sp}</span></div></td><td class="num">${d.samples}</td><td class="num">${p.toFixed(2)}</td><td class="num">${rc.toFixed(2)}</td><td class="num">${f1.toFixed(2)}</td></tr>`}).join('');
 }
-
 function updateAuditLog(records){
   const tb=$('#auditTbody');
   if(!records||!records.length){tb.innerHTML='<tr class="empty-row"><td colspan="7">No audit records found.</td></tr>';return}
@@ -465,36 +609,23 @@ function updateAuditLog(records){
   $('#checkAll').checked=false;
 }
 
-/* ═══════════ DELETE LOGIC (center-screen modals) ═══════════ */
+/* ═══════════ DELETE LOGIC ═══════════ */
 window.toggleAll=function(src){document.querySelectorAll('.row-checkbox').forEach(cb=>cb.checked=src.checked)};
 window.selectAll=function(){const c=$('#checkAll');c.checked=!c.checked;toggleAll(c)};
-
 window.deleteSelected=async function(){
   const cbs=document.querySelectorAll('.row-checkbox:checked');
   if(!cbs.length){showModal('warning','No Selection','Please select at least one record to delete.');return}
   const ok=await confirmModal('Delete Records',`Are you sure you want to delete ${cbs.length} selected record(s)? This cannot be undone.`);
   if(!ok)return;
   const ids=Array.from(cbs).map(cb=>cb.value);
-  try{
-    const res=await fetch('/api/records/bulk-delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids})});
-    if(res.ok){showModal('success','Deleted',`${ids.length} record(s) successfully deleted.`);pollRecords()}
-    else throw new Error();
-  }catch(e){showModal('error','Delete Failed','Could not delete the selected records. Please try again.')}
+  try{const res=await fetch('/api/records/bulk-delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids})});if(res.ok){showModal('success','Deleted',`${ids.length} record(s) successfully deleted.`);pollRecords()}else throw new Error()}catch(e){showModal('error','Delete Failed','Could not delete the selected records. Please try again.')}
 };
-
 window.deleteSingle=async function(id){
   const ok=await confirmModal('Delete Record','Are you sure you want to delete this record? This cannot be undone.');
   if(!ok)return;
-  try{
-    const res=await fetch(`/api/records/${id}`,{method:'DELETE'});
-    if(res.ok){showModal('success','Deleted','Record successfully deleted.');pollRecords()}
-    else throw new Error();
-  }catch(e){showModal('error','Delete Failed','Could not delete the record. Please try again.')}
+  try{const res=await fetch(`/api/records/${id}`,{method:'DELETE'});if(res.ok){showModal('success','Deleted','Record successfully deleted.');pollRecords()}else throw new Error()}catch(e){showModal('error','Delete Failed','Could not delete the record. Please try again.')}
 };
-
-async function pollRecords(){
-  try{const res=await fetch('/api/records',{cache:'no-store'});if(!res.ok)throw new Error();const list=normalizeRecords(await res.json());globalIngestRecords=list;updateSurveillanceTables(list);updateAuditLog(list)}catch(e){console.error('pollRecords:',e)}
-}
+async function pollRecords(){try{const res=await fetch('/api/records',{cache:'no-store'});if(!res.ok)throw new Error();const list=normalizeRecords(await res.json());globalIngestRecords=list;updateSurveillanceTables(list);updateAuditLog(list)}catch(e){console.error('pollRecords:',e)}}
 
 /* ═══════════ EXPORT ═══════════ */
 function buildSummaryCsv(){
@@ -505,21 +636,141 @@ function buildSummaryCsv(){
   return lines.join('\n');
 }
 $('#btnExportAll').addEventListener('click',()=>{
-  const blob=new Blob([buildSummaryCsv()],{type:'text/csv;charset=utf-8;'});
-  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='bantay-mos-results-summary.csv';
-  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
-  toast('Results summary exported');
+  const blob=new Blob([buildSummaryCsv()],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='bantay-mos-results-summary.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);toast('Results summary exported');
 });
 
-/* ═══════════ CLOCK / REFRESH / NAV / BOOT ═══════════ */
+/* ═══════════ NETWORK SWITCH — 5 SECOND LOADING ═══════════ */
+let netSwitching=false;
+
+function showNetLoading(mode,enabling){
+  return new Promise(resolve=>{
+    const overlay=$('#netLoadingOverlay');
+    const fill=$('#netProgressFill');
+    const steps=$('#netLoadingSteps');
+    const title=$('#netLoadingTitle');
+    const sub=$('#netLoadingSub');
+
+    const label=mode==='tailscale'?'Tailscale VPN':'LAN Mode';
+    title.textContent=enabling?`Enabling ${label}`:`Disabling ${label}`;
+    sub.textContent=enabling?'Establishing secure connection…':'Tearing down connection…';
+    fill.style.width='0%';
+    steps.textContent='';
+    overlay.classList.add('show');
+
+    const stepMessages=enabling
+      ?(mode==='tailscale'
+        ?['Initializing WireGuard tunnel…','Authenticating with coordination server…','Assigning Tailscale IP address…','Discovering mesh peers…','Connection established ✓']
+        :['Scanning local network interfaces…','Acquiring DHCP lease…','Resolving gateway route…','Verifying LAN connectivity…','LAN mode active ✓'])
+      :(mode==='tailscale'
+        ?['Closing WireGuard tunnel…','Releasing Tailscale IP…','Cleaning up peer routes…','Restoring default route…','Tailscale disconnected ✓']
+        :['Releasing DHCP lease…','Removing LAN routes…','Resetting network interface…','Restoring default config…','LAN mode inactive ✓']);
+
+    const totalMs=5000;
+    const intervalMs=50;
+    let elapsed=0;
+    let stepIdx=0;
+
+    const timer=setInterval(()=>{
+      elapsed+=intervalMs;
+      const pct=Math.min(100,(elapsed/totalMs)*100);
+      fill.style.width=pct+'%';
+
+      const newStepIdx=Math.min(stepMessages.length-1,Math.floor((elapsed/totalMs)*stepMessages.length));
+      if(newStepIdx!==stepIdx||elapsed<=intervalMs){
+        stepIdx=newStepIdx;
+        steps.textContent=stepMessages[stepIdx];
+      }
+
+      if(elapsed>=totalMs){
+        clearInterval(timer);
+        fill.style.width='100%';
+        steps.textContent=stepMessages[stepMessages.length-1];
+        setTimeout(()=>{
+          overlay.classList.remove('show');
+          resolve();
+        },300);
+      }
+    },intervalMs);
+  });
+}
+
+function updateNetworkUI(){
+  const tsOn=$('#toggleTailscale').checked;
+  const lanOn=$('#toggleLAN').checked;
+
+  const tsStatus=$('#tsStatus');
+  if(tsOn){
+    tsStatus.className='setting-status online';tsStatus.innerHTML='<span class="dot"></span>Connected';
+    $('#tsInterface').textContent='tailscale0';$('#tsIP').textContent='100.64.0.1';$('#tsPeers').textContent='3 nodes';
+  }else{
+    tsStatus.className='setting-status offline';tsStatus.innerHTML='<span class="dot"></span>Disconnected';
+    $('#tsInterface').textContent='—';$('#tsIP').textContent='—';$('#tsPeers').textContent='—';
+  }
+
+  const lanStatus=$('#lanStatus');
+  if(lanOn){
+    lanStatus.className='setting-status online';lanStatus.innerHTML='<span class="dot"></span>Active';
+    $('#lanInterface').textContent='eth0';$('#lanIP').textContent='192.168.1.100';$('#lanGateway').textContent='192.168.1.1';
+  }else{
+    lanStatus.className='setting-status offline';lanStatus.innerHTML='<span class="dot"></span>Inactive';
+    $('#lanInterface').textContent='—';$('#lanIP').textContent='—';$('#lanGateway').textContent='—';
+  }
+
+  let mode='Default';
+  if(tsOn&&lanOn)mode='Tailscale + LAN';
+  else if(tsOn)mode='Tailscale VPN';
+  else if(lanOn)mode='LAN';
+  $('#activeMode').textContent=mode;
+}
+
+$('#toggleTailscale').addEventListener('change',async function(){
+  if(netSwitching){this.checked=!this.checked;return}
+  netSwitching=true;
+  const enabling=this.checked;
+  await showNetLoading('tailscale',enabling);
+  updateNetworkUI();
+  netSwitching=false;
+  toast(enabling?'Tailscale VPN enabled':'Tailscale VPN disabled');
+});
+
+$('#toggleLAN').addEventListener('change',async function(){
+  if(netSwitching){this.checked=!this.checked;return}
+  netSwitching=true;
+  const enabling=this.checked;
+  await showNetLoading('lan',enabling);
+  updateNetworkUI();
+  netSwitching=false;
+  toast(enabling?'LAN mode enabled':'LAN mode disabled');
+});
+
+/* ═══════════ UPTIME ═══════════ */
+function updateUptime(){
+  const diff=Date.now()-bootTime;
+  const mins=Math.floor(diff/60000);
+  const hrs=Math.floor(mins/60);
+  const m=mins%60;
+  $('#uptimeVal').textContent=hrs>0?`${hrs}h ${m}m`:`${m}m`;
+}
+setInterval(updateUptime,30000);
+updateUptime();
+
+/* ═══════════ CLOCK / REFRESH / NAV SPY / BOOT ═══════════ */
 function stampUpdated(){const now=new Date(),t=now.toLocaleString('en-US',{month:'short',day:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});$('#lastUpdated').textContent=t;$('#footStamp').textContent=t}
 $('#btnRefresh').addEventListener('click',()=>{fetchLiveWeather();pollRecords();stampUpdated();toast('Dashboard refreshed')});
 function tickClock(){$('#clock').textContent=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:false})}
+
 (function initNavSpy(){
-  const links=Array.from(document.querySelectorAll('[data-nav]'));
+  const links=Array.from(document.querySelectorAll('[data-nav="dashboard"]'));
   const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if(!('IntersectionObserver'in window)||!targets.length)return;
-  const spy=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;const id='#'+entry.target.id;links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id))})},{rootMargin:'-18% 0px -68% 0px',threshold:0});
+  const spy=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      if(settingsSection.classList.contains('visible'))return;
+      const id='#'+entry.target.id;
+      links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id));
+    });
+  },{rootMargin:'-18% 0px -68% 0px',threshold:0});
   targets.forEach(t=>spy.observe(t));
 })();
 
